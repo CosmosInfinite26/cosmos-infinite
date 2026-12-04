@@ -1,39 +1,89 @@
+/* =====================================
+   COSMOS INFINITE - ESTILO PRINCIPAL
+===================================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
     background: #030511;
-    color: white;
+    color: #ffffff;
     font-family: Arial, sans-serif;
     min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
 }
+
+/* FONDO DE ESTRELLAS */
+
+#stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+header,
+main,
+nav,
+section {
+    position: relative;
+    z-index: 2;
+}
+
+/* ENCABEZADO */
 
 header {
     text-align: center;
-    padding: 80px 20px;
+    padding: 90px 20px;
     background: radial-gradient(
         circle at center,
-        #252e75,
-        #080b20 55%,
+        #303d91,
+        #111735 55%,
         #030511
     );
+    border-bottom: 1px solid #526cff;
 }
 
 header h1 {
     font-size: 55px;
-    color: #a5b4ff;
-    letter-spacing: 5px;
-    text-shadow: 0 0 20px #657aff;
+    color: #bdc9ff;
+    letter-spacing: 6px;
+    text-shadow:
+        0 0 12px #657aff,
+        0 0 30px #5168ff,
+        0 0 55px #344bff;
+    animation: brillo-titulo 3s infinite alternate;
 }
 
 header p {
-    margin-top: 15px;
-    color: #c2c9ff;
+    margin-top: 18px;
+    color: #d0d7ff;
     font-size: 20px;
+    letter-spacing: 2px;
 }
+
+/* ANIMACIÓN DEL TÍTULO */
+
+@keyframes brillo-titulo {
+    from {
+        text-shadow: 0 0 10px #657aff;
+    }
+    to {
+        text-shadow:
+            0 0 20px #657aff,
+            0 0 45px #5168ff;
+    }
+}
+
+/* CONTENIDO PRINCIPAL */
 
 main {
     text-align: center;
@@ -43,64 +93,56 @@ main {
 main h2 {
     font-size: 35px;
     margin-bottom: 20px;
-    color: #a5b4ff;
+    color: #b9c5ff;
+    text-shadow: 0 0 15px #657aff;
 }
 
 main p {
-    color: #6054a3;
+    color: #aaa4e8;
     font-size: 18px;
-}#stars {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-    pointer-events: none;
-}body {
-    position: relative;
+    line-height: 1.7;
 }
 
-header, main {
-    position: relative;
-    z-index: 2;
-}.planets {
-    padding: 60px 20px;
-    text-align: center;
+/* NAVEGACIÓN */
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 22px;
+    background: rgba(8, 13, 32, 0.96);
+    border-bottom: 1px solid #526cff;
+    box-shadow: 0 5px 20px rgba(81, 104, 255, 0.15);
 }
 
-.planets h2 {
+nav a {
     color: #a5b4ff;
-    margin-bottom: 35px;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 2px;
+    transition: 0.3s ease;
 }
 
-.planet {
-    background: #101a35;
-    border: 1px solid #344b80;
-    border-radius: 15px;
-    padding: 25px;
-    margin: 20px auto;
-    max-width: 350px;
-    box-shadow: 0 0 15px #263c70;
-    transition: transform 0.3s;
+nav a:hover {
+    color: white;
+    text-shadow:
+        0 0 12px #657aff,
+        0 0 25px #657aff;
+    transform: translateY(-3px);
 }
 
-.planet:hover {
-    transform: scale(1.04);
-}
+/* =====================================
+   SISTEMA SOLAR
+===================================== */
 
-.planet h3 {
-    color: #9bbcff;
-    margin-bottom: 12px;
-}
-
-.planet p {
-    color: #c4cce0;
-}.planets {
+.planets {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 25px;
-    padding: 50px;
+    padding: 60px 50px;
+    text-align: center;
 }
 
 .planets h2,
@@ -108,16 +150,59 @@ header, main {
     grid-column: 1 / -1;
 }
 
+.planets h2 {
+    color: #b9c5ff;
+    font-size: 35px;
+    text-shadow: 0 0 15px #657aff;
+}
+
+.planets > p {
+    color: #aaa4e8;
+    font-size: 18px;
+}
+
 .planet {
-    margin: 0;
+    background: linear-gradient(145deg, #182448, #090f25);
+    border: 1px solid #5168a8;
+    border-radius: 20px;
+    padding: 28px;
     width: 100%;
-    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 0 15px rgba(65, 105, 225, 0.2);
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+    animation: aparecer-tarjeta 0.7s ease both;
 }
 
 .planet:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 0 25px #5168ff;
-}.planet:nth-of-type(1) {
+    transform: translateY(-10px) scale(1.025);
+    border-color: #a9baff;
+    box-shadow:
+        0 0 20px #5168ff,
+        0 0 40px rgba(81, 104, 255, 0.4);
+}
+
+.planet h3 {
+    color: #bdcaff;
+    font-size: 25px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 12px rgba(101, 122, 255, 0.6);
+}
+
+.planet h3::first-letter {
+    font-size: 40px;
+}
+
+.planet p {
+    color: #d1d9f2;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+/* COLORES INDIVIDUALES DE PLANETAS */
+
+.planet:nth-of-type(1) {
     border-color: #aaa;
 }
 
@@ -147,40 +232,17 @@ header, main {
 
 .planet:nth-of-type(8) {
     border-color: #4169e1;
-}.planet h3 {
-    font-size: 25px;
-    margin-bottom: 20px;
 }
 
-.planet h3::first-letter {
-    font-size: 40px;
-}nav {
-    display: flex;
-    justify-content: center;
-    gap: 40px;
-    padding: 20px;
-    background: #080d20;
-    border-bottom: 1px solid #344b80;
-}
-
-nav a {
-    color: #a5b4ff;
-    text-decoration: none;
-    font-size: 14px;
-    letter-spacing: 2px;
-    transition: 0.3s;
-}
-
-nav a:hover {
-    color: white;
-    text-shadow: 0 0 12px #657aff;
-}/* SECCIÓN DE GALAXIAS */
+/* =====================================
+   GALAXIAS
+===================================== */
 
 .galaxies {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 25px;
-    padding: 50px;
+    padding: 60px 50px;
     text-align: center;
 }
 
@@ -189,44 +251,95 @@ nav a:hover {
     grid-column: 1 / -1;
 }
 
+.galaxies h2 {
+    color: #bdc9ff;
+    font-size: 35px;
+    text-shadow:
+        0 0 12px #657aff,
+        0 0 25px #5168ff;
+}
+
+.galaxies > p {
+    color: #aaa4e8;
+    font-size: 18px;
+}
+
 .galaxy {
-    background: #101a35;
+    background: linear-gradient(145deg, #191f46, #090f27);
     border: 1px solid #657aff;
-    border-radius: 15px;
-    padding: 25px;
-    box-shadow: 0 0 15px #263c70;
-    transition: transform 0.3s, box-shadow 0.3s;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 0 15px rgba(101, 122, 255, 0.2);
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+    animation: aparecer-tarjeta 0.7s ease both;
 }
 
 .galaxy:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 0 25px #657aff;
+    transform: translateY(-10px) scale(1.025);
+    border-color: #b2c0ff;
+    box-shadow:
+        0 0 20px #657aff,
+        0 0 40px rgba(101, 122, 255, 0.4);
 }
 
 .galaxy h3 {
-    color: #9bbcff;
+    color: #bdcaff;
     font-size: 23px;
     margin-bottom: 20px;
+    text-shadow: 0 0 12px rgba(101, 122, 255, 0.6);
 }
 
 .galaxy p {
-    color: #c4cce0;
+    color: #d1d9f2;
     margin-bottom: 15px;
-    line-height: 1.6;
-}@media (max-width: 900px) {
-    .planets,
-    .galaxies {
-        grid-template-columns: repeat(2, 1fr);
+    line-height: 1.7;
+}
+
+/* ANIMACIÓN DE TARJETAS */
+
+@keyframes aparecer-tarjeta {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
-@media (max-width: 550px) {
-    .planets,
-    .galaxies {
-        grid-template-columns: 1fr;
-        padding: 25px;
-    }
-}/* EASTER EGG: VENTANA SECRETA */
+/* =====================================
+   AGUJEROS NEGROS
+===================================== */
+
+.black-holes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding: 60px 50px;
+    text-align: center;
+}
+
+.black-holes h2,
+.black-holes > p {
+    grid-column: 1 / -1;
+}
+
+.black-holes h2 {
+    color: #bdc9ff;
+    font-size: 35px;
+    text-shadow: 0 0 15px #657aff;
+}
+
+/* Se conservan los bloques existentes de agujeros negros.
+   No se modifican sus contenidos. */
+
+/* =====================================
+   VENTANA SECRETA
+===================================== */
 
 #secreto-cosmos {
     position: fixed;
@@ -248,7 +361,9 @@ nav a:hover {
     background: radial-gradient(circle, #20275c, #080b20 75%);
     border: 1px solid #657aff;
     border-radius: 25px;
-    box-shadow: 0 0 35px #657aff;
+    box-shadow:
+        0 0 25px #657aff,
+        0 0 50px rgba(101, 122, 255, 0.35);
     animation: aparecer-secreto 0.7s ease;
 }
 
@@ -290,6 +405,7 @@ nav a:hover {
 #cerrar-secreto:hover {
     background: #657aff;
     box-shadow: 0 0 20px #657aff;
+    transform: scale(1.05);
 }
 
 @keyframes aparecer-secreto {
@@ -300,5 +416,58 @@ nav a:hover {
     to {
         opacity: 1;
         transform: scale(1);
+    }
+}
+
+/* =====================================
+   TRANSICIONES GENERALES
+===================================== */
+
+button {
+    font-family: inherit;
+}
+
+::selection {
+    background: #657aff;
+    color: white;
+}
+
+/* =====================================
+   DISEÑO MÓVIL CONSERVADO
+===================================== */
+
+@media (max-width: 900px) {
+    .planets,
+    .galaxies {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .planets,
+    .galaxies {
+        grid-template-columns: 1fr;
+        padding: 25px;
+    }
+
+    header h1 {
+        font-size: 38px;
+    }
+
+    nav {
+        gap: 18px;
+    }
+}
+
+/* RESPETO A MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
