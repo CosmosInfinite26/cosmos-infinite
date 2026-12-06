@@ -43,12 +43,10 @@ section {
 header {
     text-align: center;
     padding: 90px 20px;
-    background: radial-gradient(
-        circle at center,
-        #303d91,
-        #111735 55%,
-        #030511
-    );
+    background: radial-gradient(circle at center,
+            #303d91,
+            #111735 55%,
+            #030511);
     border-bottom: 1px solid #526cff;
 }
 
@@ -76,6 +74,7 @@ header p {
     from {
         text-shadow: 0 0 10px #657aff;
     }
+
     to {
         text-shadow:
             0 0 20px #657aff,
@@ -146,7 +145,7 @@ nav a:hover {
 }
 
 .planets h2,
-.planets > p {
+.planets>p {
     grid-column: 1 / -1;
 }
 
@@ -156,7 +155,7 @@ nav a:hover {
     text-shadow: 0 0 15px #657aff;
 }
 
-.planets > p {
+.planets>p {
     color: #aaa4e8;
     font-size: 18px;
 }
@@ -247,7 +246,7 @@ nav a:hover {
 }
 
 .galaxies h2,
-.galaxies > p {
+.galaxies>p {
     grid-column: 1 / -1;
 }
 
@@ -259,7 +258,7 @@ nav a:hover {
         0 0 25px #5168ff;
 }
 
-.galaxies > p {
+.galaxies>p {
     color: #aaa4e8;
     font-size: 18px;
 }
@@ -305,6 +304,7 @@ nav a:hover {
         opacity: 0;
         transform: translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -324,7 +324,7 @@ nav a:hover {
 }
 
 .black-holes h2,
-.black-holes > p {
+.black-holes>p {
     grid-column: 1 / -1;
 }
 
@@ -413,6 +413,7 @@ nav a:hover {
         opacity: 0;
         transform: scale(0.7);
     }
+
     to {
         opacity: 1;
         transform: scale(1);
@@ -437,6 +438,7 @@ button {
 ===================================== */
 
 @media (max-width: 900px) {
+
     .planets,
     .galaxies {
         grid-template-columns: repeat(2, 1fr);
@@ -444,6 +446,7 @@ button {
 }
 
 @media (max-width: 550px) {
+
     .planets,
     .galaxies {
         grid-template-columns: 1fr;
@@ -462,6 +465,7 @@ button {
 /* RESPETO A MOVIMIENTO REDUCIDO */
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
