@@ -9,9 +9,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const boton = document.getElementById("comprobar-codigo");
     const respuesta = document.getElementById("respuesta-secreta");
 
+    const codigos = {
+        cosmos: mostrarSecreto,
+        bigbang: mostrarBigBang,
+        pulsar: mostrarPulsar,
+        andromeda: mostrarAndromeda,
+        blackhole: mostrarBlackHole
+    };
+
     if (entrada && boton && respuesta) {
         boton.addEventListener("click", comprobarCodigo);
-
         entrada.addEventListener("keydown", event => {
             if (event.key === "Enter") comprobarCodigo();
         });
@@ -20,16 +27,14 @@ document.addEventListener("DOMContentLoaded", () => {
     function comprobarCodigo() {
         const codigo = entrada.value.trim().toLowerCase();
 
-        const codigos = {
-            cosmos: mostrarSecreto,
-            bigbang: mostrarBigBang,
-            pulsar: mostrarPulsar,
-            andromeda: mostrarAndromeda,
-            blackhole: mostrarBlackHole
-        };
-
         if (!codigos[codigo]) {
             respuesta.textContent = "Código desconocido. Acceso denegado.";
+            return;
+        }
+
+        // Evitar abrir varias ventanas simultáneamente.
+        if (document.getElementById("secreto-cosmos")) {
+            respuesta.textContent = "Ya existe una transmisión abierta.";
             return;
         }
 
@@ -37,7 +42,6 @@ document.addEventListener("DOMContentLoaded", () => {
         respuesta.textContent = "Código aceptado. Abriendo transmisión...";
         entrada.value = "";
     }
-
 
     // ==========================================
     // SISTEMA GENERAL DE VENTANAS
@@ -62,7 +66,6 @@ document.addEventListener("DOMContentLoaded", () => {
         document.addEventListener("keydown", cerrarConEscape);
     }
 
-
     function hacerMovible(panel, barra) {
         let moviendo = false;
         let punteroActivo = null;
@@ -82,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
         barra.style.userSelect = "none";
 
         function empezar(event) {
-            if (event.button !== 0) return;
+            if (event.pointerType === "mouse" && event.button !== 0) return;
 
             moviendo = true;
             punteroActivo = event.pointerId;
@@ -91,7 +94,11 @@ document.addEventListener("DOMContentLoaded", () => {
             inicioY = event.clientY - posicionY;
 
             barra.style.cursor = "grabbing";
-            barra.setPointerCapture(event.pointerId);
+
+            try {
+                barra.setPointerCapture(event.pointerId);
+            } catch (error) {}
+
             event.preventDefault();
         }
 
@@ -101,11 +108,15 @@ document.addEventListener("DOMContentLoaded", () => {
             posicionX = event.clientX - inicioX;
             posicionY = event.clientY - inicioY;
 
-            posicionX = Math.max(-window.innerWidth / 2,
-                Math.min(window.innerWidth / 2, posicionX));
+            posicionX = Math.max(
+                -window.innerWidth / 2,
+                Math.min(window.innerWidth / 2, posicionX)
+            );
 
-            posicionY = Math.max(-window.innerHeight / 2,
-                Math.min(window.innerHeight / 2, posicionY));
+            posicionY = Math.max(
+                -window.innerHeight / 2,
+                Math.min(window.innerHeight / 2, posicionY)
+            );
 
             panel.style.left = `${posicionX}px`;
             panel.style.top = `${posicionY}px`;
@@ -113,10 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         function terminar(event) {
             if (event.pointerId !== punteroActivo) return;
-
-            moviendo = false;
-            punteroActivo = null;
-            barra.style.cursor = "grab";
+            perderPuntero();
         }
 
         function perderPuntero() {
@@ -134,6 +142,43 @@ document.addEventListener("DOMContentLoaded", () => {
         return perderPuntero;
     }
 
+    // ==========================================
+    // SISTEMA DE BOTONES TÁCTILES
+    // ==========================================
+
+    function crearBotonTactil(contenedor, accion) {
+        const boton = document.createElement("button");
+
+        boton.type = "button";
+        boton.textContent = "TOCAR PARA CONTINUAR";
+
+        boton.style.cssText = `
+            display:block;
+            width:100%;
+            max-width:320px;
+            margin:15px auto;
+            padding:16px;
+            border:1px solid #a99aff;
+            border-radius:12px;
+            background:rgba(120,90,255,.2);
+            color:white;
+            font-size:18px;
+            font-weight:bold;
+            cursor:pointer;
+            touch-action:manipulation;
+        `;
+
+        boton.addEventListener("click", accion);
+        contenedor.appendChild(boton);
+
+        return {
+            actualizar(texto, deshabilitado = false) {
+                boton.textContent = texto;
+                boton.disabled = deshabilitado;
+                boton.style.opacity = deshabilitado ? "0.5" : "1";
+            }
+        };
+    }
 
     // ==========================================
     // CÓDIGO: COSMOS
@@ -158,7 +203,6 @@ document.addEventListener("DOMContentLoaded", () => {
         cerrarVentana(secreto);
     }
 
-
     // ==========================================
     // CÓDIGO: BIG BANG
     // ==========================================
@@ -171,17 +215,14 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="secreto-contenido">
                 <h1>⚠️ ARCHIVO CLASIFICADO</h1>
                 <h2>EL ORIGEN DEL UNIVERSO</h2>
-
                 <p>
                     Hace aproximadamente 13.800 millones de años,
                     el universo comenzó a expandirse desde un estado
                     extremadamente caliente y denso.
                 </p>
-
                 <p>Este acontecimiento es conocido como el Big Bang.</p>
                 <p>ARCHIVO: BB-001</p>
                 <p>ESTADO: INFORMACIÓN DESCLASIFICADA</p>
-
                 <button id="cerrar-secreto">CERRAR ARCHIVO</button>
             </div>
         `;
@@ -189,7 +230,6 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.appendChild(secreto);
         cerrarVentana(secreto);
     }
-
 
     // ==========================================
     // CÓDIGO: PULSAR
@@ -261,8 +301,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const mensaje = secreto.querySelector("#mensaje-pulsar");
 
         const codigoCorrecto = "ZHAKOR";
+
         let posicion = 0;
         let terminado = false;
+        let botonTactil = null;
 
         function actualizarSecuencia() {
             secuencia.innerHTML = "";
@@ -293,17 +335,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
             barraProgreso.style.width =
                 `${(posicion / codigoCorrecto.length) * 100}%`;
+
+            if (botonTactil) {
+                botonTactil.actualizar(
+                    terminado
+                        ? "TRANSMISIÓN COMPLETADA"
+                        : `TOCAR LETRA: ${codigoCorrecto[posicion]}`,
+                    terminado
+                );
+            }
         }
 
-        function descifrar(event) {
-            if (terminado || !/^[a-zA-Z]$/.test(event.key)) return;
-
-            const tecla = event.key.toUpperCase();
+        function procesarLetra(tecla) {
+            if (terminado) return;
 
             if (tecla === codigoCorrecto[posicion]) {
                 posicion++;
                 estado.textContent = "✓ Fragmento recibido.";
-                actualizarSecuencia();
 
                 if (posicion === codigoCorrecto.length) {
                     terminado = true;
@@ -315,12 +363,26 @@ document.addEventListener("DOMContentLoaded", () => {
                         block: "nearest"
                     });
                 }
+
+                actualizarSecuencia();
+
             } else {
                 posicion = 0;
                 estado.textContent = "✕ Señal incorrecta. Reiniciando...";
                 actualizarSecuencia();
             }
         }
+
+        function descifrar(event) {
+            if (!/^[a-zA-Z]$/.test(event.key)) return;
+            procesarLetra(event.key.toUpperCase());
+        }
+
+        botonTactil = crearBotonTactil(panel, () => {
+            if (!terminado) {
+                procesarLetra(codigoCorrecto[posicion]);
+            }
+        });
 
         document.addEventListener("keydown", descifrar);
 
@@ -336,7 +398,6 @@ document.addEventListener("DOMContentLoaded", () => {
             limpiarMovimiento();
         });
     }
-
 
     // ==========================================
     // CÓDIGO: ANDRÓMEDA
@@ -448,6 +509,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let posicion = 0;
         let terminado = false;
         let cambioPendiente = null;
+        let botonTactil = null;
 
         function dibujarSecuencia() {
             const fase = fases[faseActual];
@@ -488,6 +550,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
             barraProgreso.style.width =
                 `${(completado / total) * 100}%`;
+
+            if (botonTactil) {
+                botonTactil.actualizar(
+                    terminado
+                        ? "TRANSMISIÓN COMPLETADA"
+                        : `TOCAR LETRA: ${fase.codigo[posicion]}`,
+                    terminado
+                );
+            }
         }
 
         function iniciarFase() {
@@ -503,12 +574,12 @@ document.addEventListener("DOMContentLoaded", () => {
             dibujarSecuencia();
         }
 
-        function recibirTecla(event) {
-            if (terminado || !/^[a-zA-Z]$/.test(event.key)) return;
+        function procesarLetra(tecla) {
+            if (terminado) return;
 
             const fase = fases[faseActual];
 
-            if (event.key.toUpperCase() === fase.codigo[posicion]) {
+            if (tecla === fase.codigo[posicion]) {
                 posicion++;
                 estado.textContent = "✓ Fragmento recibido correctamente.";
                 dibujarSecuencia();
@@ -532,6 +603,8 @@ document.addEventListener("DOMContentLoaded", () => {
                         barraProgreso.style.width = "100%";
                         mensajeFinal.style.display = "block";
 
+                        dibujarSecuencia();
+
                         mensajeFinal.scrollIntoView({
                             behavior: "smooth",
                             block: "nearest"
@@ -545,6 +618,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 dibujarSecuencia();
             }
         }
+
+        function recibirTecla(event) {
+            if (!/^[a-zA-Z]$/.test(event.key)) return;
+            procesarLetra(event.key.toUpperCase());
+        }
+
+        botonTactil = crearBotonTactil(panel, () => {
+            if (!terminado) {
+                procesarLetra(fases[faseActual].codigo[posicion]);
+            }
+        });
 
         document.addEventListener("keydown", recibirTecla);
 
@@ -565,9 +649,8 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-
     // ==========================================
-    // CÓDIGO: BLACK HOLE - MISIÓN ESPAGUETIZACIÓN
+    // CÓDIGO: BLACK HOLE
     // ==========================================
 
     function mostrarBlackHole() {
@@ -622,6 +705,10 @@ document.addEventListener("DOMContentLoaded", () => {
                     W = arriba · S = abajo · A = izquierda · D = derecha
                 </p>
 
+                <div id="controles-tactiles-blackhole"
+                     style="display:grid;grid-template-columns:repeat(3,65px);grid-template-rows:repeat(2,55px);justify-content:center;gap:8px;margin:15px auto;touch-action:none;">
+                </div>
+
                 <p id="mensaje-juego" style="text-align:center;color:#b9aaff;">
                     Pulsa INICIAR MISIÓN para comenzar.
                 </p>
@@ -660,6 +747,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const botonIniciar = secreto.querySelector("#iniciar-blackhole");
         const botonReiniciar = secreto.querySelector("#reiniciar-blackhole");
+        const controlesTactiles = secreto.querySelector("#controles-tactiles-blackhole");
 
         const resultado = secreto.querySelector("#resultado-blackhole");
         const tituloResultado = secreto.querySelector("#titulo-resultado");
@@ -683,7 +771,12 @@ document.addEventListener("DOMContentLoaded", () => {
             angulo: 0
         };
 
-        const teclas = {};
+        const teclas = {
+            w: false,
+            a: false,
+            s: false,
+            d: false
+        };
 
         let energia = 100;
         let jugando = false;
@@ -731,6 +824,69 @@ document.addEventListener("DOMContentLoaded", () => {
             { x: 320, y: 60, radio: 10, vx: 0.6, vy: 0.4 }
         ];
 
+        // ==========================================
+        // CONTROLES TÁCTILES
+        // ==========================================
+
+        function crearControlDireccion(texto, tecla, columna, fila) {
+            const boton = document.createElement("button");
+
+            boton.type = "button";
+            boton.textContent = texto;
+
+            boton.style.cssText = `
+                grid-column:${columna};
+                grid-row:${fila};
+                width:65px;
+                height:55px;
+                border:1px solid #a99aff;
+                border-radius:12px;
+                background:rgba(120,90,255,.25);
+                color:white;
+                font-size:24px;
+                font-weight:bold;
+                touch-action:none;
+                user-select:none;
+                -webkit-user-select:none;
+            `;
+
+            function presionar(event) {
+                event.preventDefault();
+
+                if (!jugando) return;
+
+                teclas[tecla] = true;
+
+                try {
+                    boton.setPointerCapture(event.pointerId);
+                } catch (error) {}
+            }
+
+            function soltar() {
+                teclas[tecla] = false;
+            }
+
+            boton.addEventListener("pointerdown", presionar);
+            boton.addEventListener("pointerup", soltar);
+            boton.addEventListener("pointercancel", soltar);
+            boton.addEventListener("lostpointercapture", soltar);
+
+            controlesTactiles.appendChild(boton);
+
+            return soltar;
+        }
+
+        const limpiarControlesTactiles = [
+            crearControlDireccion("↑", "w", 2, 1),
+            crearControlDireccion("←", "a", 1, 2),
+            crearControlDireccion("↓", "s", 2, 2),
+            crearControlDireccion("→", "d", 3, 2)
+        ];
+
+        // ==========================================
+        // TIEMPO Y PUNTUACIÓN
+        // ==========================================
+
         function formatoTiempo(valor) {
             return `${valor.toFixed(1)} s`;
         }
@@ -746,6 +902,10 @@ document.addEventListener("DOMContentLoaded", () => {
             puntuacionTexto.textContent = `PUNTOS: ${puntos}`;
             cronometro.textContent = `TIEMPO: ${formatoTiempo(tiempo)}`;
         }
+
+        // ==========================================
+        // DIBUJADO DEL ESCENARIO
+        // ==========================================
 
         function dibujarEstrellas() {
             estrellas.forEach(e => {
@@ -890,7 +1050,6 @@ document.addEventListener("DOMContentLoaded", () => {
             const dy = agujero.y - nave.y;
             const distancia = Math.hypot(dx, dy);
 
-            // La nave se estira a medida que se acerca al agujero.
             const intensidad = Math.max(
                 0,
                 Math.min(1, (155 - distancia) / 115)
@@ -898,20 +1057,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const estiramiento = 1 + intensidad * 3.2;
             const adelgazamiento = 1 - intensidad * 0.55;
-
             const anguloGravedad = Math.atan2(dy, dx);
 
             ctx.save();
             ctx.translate(nave.x, nave.y);
             ctx.rotate(anguloGravedad);
 
-            // Efecto de energía alrededor de la nave.
             if (intensidad > 0.15) {
                 ctx.shadowBlur = 12 + intensidad * 25;
                 ctx.shadowColor = "#ff8a36";
             }
 
-            // Propulsor.
             ctx.fillStyle = intensidad > 0.5 ? "#fff1a0" : "#ff9d42";
             ctx.beginPath();
             ctx.moveTo(-12 * estiramiento, -5 * adelgazamiento);
@@ -922,7 +1078,6 @@ document.addEventListener("DOMContentLoaded", () => {
             ctx.lineTo(-12 * estiramiento, 5 * adelgazamiento);
             ctx.fill();
 
-            // Cuerpo de la nave.
             ctx.fillStyle = "#dce8ff";
             ctx.strokeStyle = intensidad > 0.5 ? "#ffb45c" : "#8caaff";
             ctx.lineWidth = 2;
@@ -937,7 +1092,6 @@ document.addEventListener("DOMContentLoaded", () => {
             ctx.fill();
             ctx.stroke();
 
-            // Ventana.
             ctx.fillStyle = "#4be7ff";
             ctx.beginPath();
             ctx.ellipse(
@@ -994,6 +1148,10 @@ document.addEventListener("DOMContentLoaded", () => {
             ctx.fillText("SECTOR: HORIZONTE DE SUCESOS", 15, 22);
         }
 
+        // ==========================================
+        // ENERGÍA Y RÉCORD
+        // ==========================================
+
         function actualizarHUD() {
             energia = Math.max(0, Math.min(100, energia));
 
@@ -1025,10 +1183,15 @@ document.addEventListener("DOMContentLoaded", () => {
             return false;
         }
 
+        // ==========================================
+        // RESULTADO DE LA MISIÓN
+        // ==========================================
+
         function mostrarResultado(victoria) {
             jugando = false;
             cinematicaPlasma = false;
             terminado = true;
+            perderFoco();
 
             const puntuacionFinal = calcularPuntos(victoria);
             const nuevoRecord = guardarRecord(puntuacionFinal);
@@ -1064,12 +1227,17 @@ document.addEventListener("DOMContentLoaded", () => {
             botonIniciar.textContent = "VOLVER A JUGAR";
         }
 
+        // ==========================================
+        // EFECTO DE PLASMA
+        // ==========================================
+
         function iniciarPlasma() {
             if (cinematicaPlasma || terminado) return;
 
             jugando = false;
             cinematicaPlasma = true;
             tiempoPlasma = 0;
+            perderFoco();
 
             estado.textContent = "ESTADO: ESPAGUETIZACIÓN";
             mensaje.textContent =
@@ -1120,6 +1288,10 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
+        // ==========================================
+        // FÍSICA DEL JUEGO
+        // ==========================================
+
         function actualizar(factor) {
             if (!jugando) return;
 
@@ -1128,10 +1300,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const aceleracion = 0.22;
 
-            if (teclas["w"]) nave.vy -= aceleracion * factor;
-            if (teclas["s"]) nave.vy += aceleracion * factor;
-            if (teclas["a"]) nave.vx -= aceleracion * factor;
-            if (teclas["d"]) nave.vx += aceleracion * factor;
+            if (teclas.w) nave.vy -= aceleracion * factor;
+            if (teclas.s) nave.vy += aceleracion * factor;
+            if (teclas.a) nave.vx -= aceleracion * factor;
+            if (teclas.d) nave.vx += aceleracion * factor;
 
             const dx = agujero.x - nave.x;
             const dy = agujero.y - nave.y;
@@ -1186,9 +1358,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 energia -= (125 - distancia) * 0.003 * factor;
             }
 
-            if (nave.x < 5 || nave.x > W - 5 ||
-                nave.y < 5 || nave.y > H - 5) {
-
+            if (
+                nave.x < 5 || nave.x > W - 5 ||
+                nave.y < 5 || nave.y > H - 5
+            ) {
                 energia -= 0.3 * factor;
 
                 nave.x = Math.max(5, Math.min(W - 5, nave.x));
@@ -1214,6 +1387,10 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
+        // ==========================================
+        // BUCLE DE ANIMACIÓN
+        // ==========================================
+
         function bucle(tiempoActual) {
             if (!secreto.isConnected) return;
 
@@ -1223,13 +1400,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             ultimoTiempo = tiempoActual;
 
-            if (jugando) {
-                actualizar(delta);
-            }
-
-            if (cinematicaPlasma) {
-                actualizarPlasma(delta);
-            }
+            if (jugando) actualizar(delta);
+            if (cinematicaPlasma) actualizarPlasma(delta);
 
             dibujarEscena();
 
@@ -1240,12 +1412,14 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
+        // ==========================================
+        // INICIAR Y REINICIAR
+        // ==========================================
+
         function iniciarMision() {
             if (jugando || cinematicaPlasma) return;
 
-            if (terminado) {
-                reiniciarMision();
-            }
+            if (terminado) reiniciarMision();
 
             jugando = true;
             terminado = false;
@@ -1253,7 +1427,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             estado.textContent = "ESTADO: EN PELIGRO";
             mensaje.textContent =
-                "¡ESCAPA! Usa W, A, S y D para controlar la nave.";
+                "¡ESCAPA! Usa W, A, S y D o los botones táctiles.";
 
             botonIniciar.textContent = "MISIÓN EN CURSO";
             resultado.style.display = "none";
@@ -1289,9 +1463,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 a.y = posicionesAsteroides[i][1];
             });
 
-            Object.keys(teclas).forEach(k => {
-                teclas[k] = false;
-            });
+            perderFoco();
 
             actualizarHUD();
             actualizarPuntuacion();
@@ -1304,13 +1476,19 @@ document.addEventListener("DOMContentLoaded", () => {
             dibujarEscena();
         }
 
+        // ==========================================
+        // CONTROLES DE TECLADO
+        // ==========================================
+
         function controlarTeclas(event) {
             const tecla = event.key.toLowerCase();
 
             if (!["w", "a", "s", "d"].includes(tecla)) return;
 
-            if (event.target instanceof HTMLInputElement ||
-                event.target instanceof HTMLTextAreaElement) return;
+            if (
+                event.target instanceof HTMLInputElement ||
+                event.target instanceof HTMLTextAreaElement
+            ) return;
 
             if (!secreto.isConnected || !jugando) return;
 
@@ -1345,9 +1523,14 @@ document.addEventListener("DOMContentLoaded", () => {
         actualizarPuntuacion();
         dibujarEscena();
 
+        // ==========================================
+        // LIMPIEZA AL CERRAR
+        // ==========================================
+
         cerrarVentana(secreto, () => {
             jugando = false;
             cinematicaPlasma = false;
+            perderFoco();
 
             if (animacion !== null) {
                 cancelAnimationFrame(animacion);
@@ -1358,7 +1541,10 @@ document.addEventListener("DOMContentLoaded", () => {
             window.removeEventListener("blur", perderFoco);
 
             limpiarMovimiento();
+
+            limpiarControlesTactiles.forEach(limpiar => limpiar());
         });
     }
 
 });
+
