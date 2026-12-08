@@ -1,184 +1,921 @@
-
 <!DOCTYPE html>
 <html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="COSMOS INFINITE: explora planetas, exoplanetas, galaxias, nebulosas, agujeros negros y misiones espaciales.">
-<meta name="theme-color" content="#080b1c">
-<title>COSMOS INFINITE 2.1.0.1 | Explora lo desconocido</title>
-<link rel="stylesheet" href="style.css">
-<style>
-#cosmos-aviso-overlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,6,20,.84);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-#cosmos-aviso-overlay.cosmos-aviso-visible{display:flex}
-#cosmos-aviso{position:relative;width:min(100%,520px);max-height:85vh;overflow-y:auto;padding:32px 26px 26px;border:1px solid rgba(111,151,255,.55);border-radius:20px;background:linear-gradient(145deg,#111a38,#090e22 72%);color:#f4f6ff;text-align:center;box-shadow:0 0 35px rgba(70,105,255,.22),0 18px 60px rgba(0,0,0,.5);font-family:inherit;animation:cosmosAvisoEntrada .28s ease-out}
-@keyframes cosmosAvisoEntrada{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-#cosmos-aviso-cerrar{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.09);color:#fff;font-size:24px;line-height:1;cursor:pointer}
-#cosmos-aviso-cerrar:hover{background:rgba(255,255,255,.18)}
-#cosmos-aviso-etiqueta{display:inline-block;margin-bottom:12px;padding:6px 12px;border:1px solid rgba(130,165,255,.35);border-radius:999px;background:rgba(93,126,255,.13);color:#b9caff;font-size:12px;font-weight:700;letter-spacing:1.2px}
-#cosmos-aviso h2{margin:8px 0 16px;color:#fff;font-size:clamp(23px,5vw,30px)}
-#cosmos-aviso p{margin:0 0 13px;color:#d6dcf3;font-size:15px;line-height:1.65}
-#cosmos-aviso .cosmos-aviso-firma{margin-top:18px;color:#aebfff;font-weight:700}
-#cosmos-aviso-acciones{display:flex;flex-wrap:wrap;justify-content:center;gap:11px;margin-top:22px}
-#cosmos-aviso-acciones a,#cosmos-aviso-acciones button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 17px;border:1px solid rgba(142,169,255,.45);border-radius:10px;background:#526ff0;color:#fff;font:inherit;font-size:13px;font-weight:800;text-decoration:none;cursor:pointer;transition:transform .18s ease,filter .18s ease}
-#cosmos-aviso-acciones a:hover,#cosmos-aviso-acciones button:hover{filter:brightness(1.12);transform:translateY(-2px)}
-#cosmos-aviso-acciones button{background:rgba(255,255,255,.09)}
-@media(max-width:480px){#cosmos-aviso{padding:32px 19px 22px}#cosmos-aviso p{font-size:14px}#cosmos-aviso-acciones{flex-direction:column}#cosmos-aviso-acciones a,#cosmos-aviso-acciones button{width:100%}}
-</style>
-</head>
-<body>
-<nav aria-label="Navegación principal">
-<a href="#inicio">INICIO</a><a href="#planetas">SISTEMA SOLAR</a><a href="#galaxias">GALAXIAS</a><a href="#agujeros-negros">AGUJEROS NEGROS</a><a href="#exoplanetas">EXOPLANETAS</a><a href="#nebulosas">NEBULOSAS</a><a href="#exploracion">EXPLORACIÓN</a>
-</nav>
-<header id="inicio">
-<h1>COSMOS INFINITE 2.1.0.1</h1>
-<p>Explora lo desconocido</p>
-</header>
-<main>
-<section class="welcome">
-<h2>Bienvenido al universo</h2>
-<p>Un viaje por los misterios del espacio.</p>
-<h2>El universo te espera</h2>
-<p>Explora los misterios que esconde el cosmos.</p>
-</section>
-<section class="secret-terminal" aria-labelledby="titulo-terminal">
-<h2 id="titulo-terminal">⌨️ TERMINAL COSMOS</h2>
-<p>¿Has descubierto los secretos del universo?</p>
-<input type="text" id="codigo-secreto" placeholder="Escribe el código secreto..." aria-label="Código secreto" autocomplete="off" spellcheck="false">
-<button type="button" id="comprobar-codigo">DESBLOQUEAR</button>
-<p id="respuesta-secreta" role="status" aria-live="polite"></p>
-</section>
-<section class="planets" id="planetas">
-<h2>Explora el sistema solar</h2>
-<p>Conoce los ocho mundos que orbitan nuestra estrella.</p>
-<div class="planet"><h3>☿ Mercurio</h3><p>Es el planeta más cercano al Sol y el más pequeño del sistema solar.</p><p><strong>Temperatura:</strong> puede alcanzar unos 430 °C durante el día y descender hasta -180 °C durante la noche.</p><p><strong>Duración del año:</strong> 88 días terrestres.</p><p><strong>Rotación:</strong> completa una vuelta sobre su eje en aproximadamente 59 días terrestres.</p><p><strong>Composición:</strong> posee un gran núcleo metálico y una superficie rocosa.</p><p><strong>Atmósfera:</strong> tiene una exosfera extremadamente delgada.</p><p><strong>Lunas:</strong> no tiene satélites naturales.</p><p><strong>Dato curioso:</strong> aunque está más cerca del Sol, no es el planeta más caliente.</p></div>
-<div class="planet"><h3>♀️ Venus</h3><p>Es el segundo planeta desde el Sol y posee una atmósfera extremadamente densa.</p><p><strong>Temperatura:</strong> aproximadamente 465 °C en su superficie.</p><p><strong>Duración del año:</strong> 225 días terrestres.</p><p><strong>Rotación:</strong> aproximadamente 243 días terrestres, en sentido contrario al de la mayoría de los planetas.</p><p><strong>Atmósfera:</strong> está compuesta principalmente por dióxido de carbono y posee nubes de ácido sulfúrico.</p><p><strong>Lunas:</strong> no tiene satélites naturales.</p><p><strong>Dato curioso:</strong> su día de rotación es más largo que su año.</p></div>
-<div class="planet"><h3>🌍 Tierra</h3><p>Es nuestro hogar y el único planeta conocido que alberga vida.</p><p><strong>Temperatura media:</strong> aproximadamente 15 °C en la superficie.</p><p><strong>Duración del año:</strong> 365,25 días terrestres.</p><p><strong>Rotación:</strong> aproximadamente 24 horas.</p><p><strong>Superficie:</strong> cerca del 71 % está cubierta de agua.</p><p><strong>Atmósfera:</strong> está compuesta principalmente por nitrógeno y oxígeno.</p><p><strong>Lunas:</strong> tiene un satélite natural, la Luna.</p><p><strong>Dato curioso:</strong> es el único mundo conocido con agua líquida estable en grandes cantidades sobre su superficie.</p></div>
-<div class="planet"><h3>♂️ Marte</h3><p>Es conocido como el planeta rojo debido al óxido de hierro presente en su superficie.</p><p><strong>Temperatura media:</strong> aproximadamente -65 °C.</p><p><strong>Duración del año:</strong> 687 días terrestres.</p><p><strong>Rotación:</strong> aproximadamente 24 horas y 37 minutos.</p><p><strong>Superficie:</strong> tiene volcanes, valles, cráteres y antiguos cauces de agua.</p><p><strong>Atmósfera:</strong> es delgada y está compuesta principalmente por dióxido de carbono.</p><p><strong>Lunas:</strong> Fobos y Deimos.</p><p><strong>Dato curioso:</strong> alberga Olympus Mons, uno de los volcanes más grandes conocidos del sistema solar.</p></div>
-<div class="planet"><h3>♃ Júpiter</h3><p>Es el planeta más grande del sistema solar y está compuesto principalmente por hidrógeno y helio.</p><p><strong>Temperatura:</strong> aproximadamente -110 °C en la parte superior de sus nubes.</p><p><strong>Duración del año:</strong> casi 11,86 años terrestres.</p><p><strong>Rotación:</strong> aproximadamente 9 horas y 56 minutos.</p><p><strong>Característica:</strong> posee la Gran Mancha Roja, una enorme tormenta atmosférica.</p><p><strong>Lunas:</strong> tiene numerosas lunas, entre ellas Europa, Ío, Ganímedes y Calisto.</p><p><strong>Dato curioso:</strong> Ganímedes, una de sus lunas, es más grande que Mercurio.</p></div>
-<div class="planet"><h3>♄ Saturno</h3><p>Es un gigante gaseoso famoso por su impresionante sistema de anillos.</p><p><strong>Temperatura:</strong> aproximadamente -140 °C en la parte superior de sus nubes.</p><p><strong>Duración del año:</strong> alrededor de 29,4 años terrestres.</p><p><strong>Rotación:</strong> aproximadamente 10 horas y media.</p><p><strong>Composición:</strong> principalmente hidrógeno y helio.</p><p><strong>Lunas:</strong> tiene numerosas lunas, como Titán y Encélado.</p><p><strong>Dato curioso:</strong> sus anillos están formados principalmente por partículas de hielo y fragmentos rocosos.</p></div>
-<div class="planet"><h3>♅ Urano</h3><p>Es un gigante helado con una atmósfera que contiene hidrógeno, helio y metano.</p><p><strong>Temperatura:</strong> puede alcanzar aproximadamente -224 °C en su atmósfera.</p><p><strong>Duración del año:</strong> 84 años terrestres.</p><p><strong>Rotación:</strong> aproximadamente 17 horas y 14 minutos.</p><p><strong>Característica:</strong> su eje está inclinado unos 98 grados, por lo que parece girar de lado.</p><p><strong>Lunas:</strong> tiene numerosas lunas, como Titania, Oberón y Miranda.</p><p><strong>Dato curioso:</strong> su color azul verdoso se debe principalmente al metano de su atmósfera.</p></div>
-<div class="planet"><h3>♆ Neptuno</h3><p>Es el planeta más lejano del Sol y un gigante helado de color azul.</p><p><strong>Temperatura:</strong> aproximadamente -200 °C en la parte superior de sus nubes.</p><p><strong>Duración del año:</strong> alrededor de 165 años terrestres.</p><p><strong>Rotación:</strong> aproximadamente 16 horas.</p><p><strong>Atmósfera:</strong> contiene hidrógeno, helio y metano.</p><p><strong>Lunas:</strong> tiene 16 lunas conocidas, entre ellas Tritón.</p><p><strong>Dato curioso:</strong> presenta algunos de los vientos más rápidos registrados en el sistema solar.</p></div>
-</section>
-<section id="galaxias" class="galaxies">
-<h2>Explora las galaxias</h2>
-<p>Veintidós maravillas del universo que esconden millones de historias.</p>
-<div class="galaxy"><h3>🌌 Vía Láctea</h3><p><strong>Tipo:</strong> Galaxia espiral barrada.</p><p><strong>Ubicación:</strong> Grupo Local.</p><p><strong>Diámetro:</strong> Aproximadamente 100.000 años luz.</p><p><strong>Historia:</strong> Es nuestra galaxia y contiene el sistema solar. Se formó hace más de 13.000 millones de años mediante la acumulación de gas, polvo y estrellas. Su estructura posee una barra central y varios brazos espirales.</p><p><strong>Dato curioso:</strong> Contiene cientos de miles de millones de estrellas y un agujero negro supermasivo llamado Sagitario A* en su centro.</p></div>
-<div class="galaxy"><h3>🌀 Galaxia de Andrómeda</h3><p><strong>Tipo:</strong> Galaxia espiral.</p><p><strong>Ubicación:</strong> A unos 2,5 millones de años luz.</p><p><strong>Diámetro:</strong> Aproximadamente 220.000 años luz.</p><p><strong>Historia:</strong> Es una de las galaxias grandes más cercanas a la Vía Láctea. Tiene brazos espirales, regiones de formación estelar y un núcleo muy brillante.</p><p><strong>Dato curioso:</strong> Se aproxima a la Vía Láctea y ambas galaxias interactuarán gravitacionalmente en el futuro.</p></div>
-<div class="galaxy"><h3>🔺 Galaxia del Triángulo</h3><p><strong>Tipo:</strong> Galaxia espiral.</p><p><strong>Ubicación:</strong> A unos 2,7 millones de años luz.</p><p><strong>Diámetro:</strong> Aproximadamente 60.000 años luz.</p><p><strong>Historia:</strong> Forma parte del Grupo Local y es una de sus galaxias espirales más importantes. Posee numerosas regiones donde nacen nuevas estrellas.</p><p><strong>Dato curioso:</strong> También es conocida como Messier 33 o M33.</p></div>
-<div class="galaxy"><h3>🌀 Galaxia del Remolino</h3><p><strong>Tipo:</strong> Galaxia espiral.</p><p><strong>Ubicación:</strong> A unos 23 millones de años luz.</p><p><strong>Diámetro:</strong> Aproximadamente 60.000 años luz.</p><p><strong>Historia:</strong> Es famosa por sus brazos espirales bien definidos y por su interacción con una galaxia compañera más pequeña, que influye en su estructura.</p><p><strong>Dato curioso:</strong> También se conoce como Messier 51 y es uno de los ejemplos más conocidos de galaxias espirales.</p></div>
-<div class="galaxy"><h3>🎩 Galaxia del Sombrero</h3><p><strong>Tipo:</strong> Galaxia espiral.</p><p><strong>Ubicación:</strong> A unos 30 millones de años luz.</p><p><strong>Diámetro:</strong> Aproximadamente 50.000 años luz.</p><p><strong>Historia:</strong> Su aspecto peculiar se debe a su gran bulbo central y a una banda oscura de polvo que rodea su disco. Su estructura combina características de galaxias espirales y elípticas.</p><p><strong>Dato curioso:</strong> Su apariencia recuerda a un sombrero visto de perfil. También recibe el nombre de M104.</p></div>
-<div class="galaxy"><h3>☁️ Gran Nube de Magallanes</h3><p><strong>Tipo:</strong> Galaxia irregular enana.</p><p><strong>Ubicación:</strong> A unos 160.000 años luz.</p><p><strong>Diámetro:</strong> Aproximadamente 14.000 años luz.</p><p><strong>Historia:</strong> Es una galaxia satélite de la Vía Láctea y contiene numerosas regiones de formación estelar. Su estructura ha sido influida por la gravedad de nuestra galaxia.</p><p><strong>Dato curioso:</strong> Alberga la enorme región de formación estelar conocida como nebulosa de la Tarántula.</p></div>
-<div class="galaxy"><h3>☁️ Pequeña Nube de Magallanes</h3><p><strong>Tipo:</strong> Galaxia irregular enana.</p><p><strong>Ubicación:</strong> A unos 200.000 años luz.</p><p><strong>Diámetro:</strong> Aproximadamente 7.000 años luz.</p><p><strong>Historia:</strong> Es otra galaxia satélite de la Vía Láctea y está relacionada gravitacionalmente con la Gran Nube de Magallanes. Su forma irregular se debe, en parte, a interacciones gravitacionales.</p><p><strong>Dato curioso:</strong> Es visible a simple vista desde regiones del hemisferio sur.</p></div>
-<div class="galaxy"><h3>⭕ Galaxia Rueda de Carro</h3><p><strong>Tipo:</strong> Galaxia anular.</p><p><strong>Ubicación:</strong> A unos 500 millones de años luz.</p><p><strong>Diámetro:</strong> Aproximadamente 150.000 años luz.</p><p><strong>Historia:</strong> Su forma se originó por una colisión galáctica que produjo ondas de formación estelar. La interacción transformó su estructura y creó un anillo exterior muy llamativo.</p><p><strong>Dato curioso:</strong> Su estructura recuerda a una rueda gigante en el espacio.</p></div>
-<div class="galaxy"><h3>👁️ Galaxia del Ojo Negro</h3><p><strong>Tipo:</strong> Galaxia espiral.</p><p><strong>Ubicación:</strong> A unos 17 millones de años luz.</p><p><strong>Diámetro:</strong> Aproximadamente 50.000 años luz.</p><p><strong>Historia:</strong> Su característica más llamativa es una enorme banda de polvo oscuro que atraviesa su región central y contrasta con el brillo de sus estrellas.</p><p><strong>Dato curioso:</strong> También se conoce como Messier 64 o M64.</p></div>
-<div class="galaxy"><h3>🚬 Galaxia del Cigarro</h3><p><strong>Tipo:</strong> Galaxia irregular con intensa formación estelar.</p><p><strong>Ubicación:</strong> A unos 12 millones de años luz.</p><p><strong>Diámetro:</strong> Aproximadamente 40.000 años luz.</p><p><strong>Historia:</strong> Presenta una actividad extraordinaria de formación de estrellas. Los vientos generados por sus estrellas jóvenes expulsan gas y material hacia el espacio.</p><p><strong>Dato curioso:</strong> Su nombre se debe a su forma alargada. También se conoce como M82.</p></div>
-<div class="galaxy"><h3>🌠 Galaxia de Bode</h3><p><strong>Tipo:</strong> Galaxia espiral.</p><p><strong>Ubicación:</strong> A unos 12 millones de años luz.</p><p><strong>Diámetro:</strong> Aproximadamente 90.000 años luz.</p><p><strong>Historia:</strong> Es una galaxia espiral relativamente cercana que posee brazos bien definidos y un núcleo brillante. Interactúa gravitacionalmente con la Galaxia del Cigarro.</p><p><strong>Dato curioso:</strong> También recibe el nombre de Messier 81 y puede observarse con telescopios pequeños bajo buenas condiciones.</p></div>
-<div class="galaxy"><h3>🗿 Galaxia del Escultor</h3><p><strong>Tipo:</strong> Galaxia espiral barrada.</p><p><strong>Ubicación:</strong> A unos 11 millones de años luz.</p><p><strong>Diámetro:</strong> Aproximadamente 90.000 años luz.</p><p><strong>Historia:</strong> Es una galaxia cercana con abundante gas y polvo. Sus regiones internas presentan una intensa actividad de formación estelar.</p><p><strong>Dato curioso:</strong> También se conoce como NGC 253 y es una de las galaxias más brillantes del cielo austral.</p></div>
-<div class="galaxy"><h3>🌻 Galaxia del Molinete</h3><p><strong>Tipo:</strong> Galaxia espiral de gran diseño.</p><p><strong>Ubicación:</strong> A unos 21 millones de años luz.</p><p><strong>Diámetro:</strong> Aproximadamente 170.000 años luz.</p><p><strong>Historia:</strong> Sus enormes brazos espirales contienen regiones de gas, polvo y estrellas jóvenes. Es un ejemplo destacado de una galaxia espiral bien desarrollada.</p><p><strong>Dato curioso:</strong> También se llama Messier 101 y es considerablemente más grande que la Vía Láctea.</p></div>
-<div class="galaxy"><h3>🌌 Centauro A</h3><p><strong>Tipo:</strong> Galaxia peculiar de tipo lenticular o elíptico.</p><p><strong>Ubicación:</strong> A unos 12 millones de años luz.</p><p><strong>Diámetro:</strong> Aproximadamente 60.000 años luz.</p><p><strong>Historia:</strong> Su aspecto se debe a una compleja estructura con una banda de polvo que atraviesa su centro. Posee un núcleo muy activo que emite radiación en distintas longitudes de onda.</p><p><strong>Dato curioso:</strong> Es una de las fuentes de radio más brillantes del cielo.</p></div>
-<div class="galaxy"><h3>🌌 Galaxia NGC 4945</h3><p><strong>Tipo:</strong> Galaxia espiral barrada.</p><p><strong>Ubicación:</strong> A unos 12 millones de años luz.</p><p><strong>Diámetro:</strong> Aproximadamente 90.000 años luz.</p><p><strong>Historia:</strong> Su disco contiene abundante gas y polvo. En su centro se encuentra un núcleo galáctico activo relacionado con un agujero negro supermasivo.</p><p><strong>Dato curioso:</strong> Es una de las galaxias más destacadas de la constelación de Centauro.</p></div>
-<div class="galaxy"><h3>🌀 Galaxia NGC 1300</h3><p><strong>Tipo:</strong> Galaxia espiral barrada.</p><p><strong>Ubicación:</strong> A unos 61 millones de años luz.</p><p><strong>Diámetro:</strong> Aproximadamente 100.000 años luz.</p><p><strong>Historia:</strong> Posee una barra central muy marcada desde cuyos extremos se extienden brazos espirales. Es estudiada para comprender cómo se organiza el material dentro de las galaxias.</p><p><strong>Dato curioso:</strong> Su estructura es uno de los ejemplos más claros de una galaxia espiral barrada.</p></div>
-<div class="galaxy"><h3>🌀 Galaxia NGC 1365</h3><p><strong>Tipo:</strong> Galaxia espiral barrada.</p><p><strong>Ubicación:</strong> A unos 56 millones de años luz.</p><p><strong>Diámetro:</strong> Aproximadamente 200.000 años luz.</p><p><strong>Historia:</strong> Forma parte del cúmulo de galaxias de Fornax. Su larga barra central canaliza gas hacia las regiones internas y contribuye a la actividad de su núcleo.</p><p><strong>Dato curioso:</strong> Es conocida como la Gran Galaxia Espiral Barrada por su estructura espectacular.</p></div>
-<div class="galaxy"><h3>🌌 Galaxia NGC 6744</h3><p><strong>Tipo:</strong> Galaxia espiral.</p><p><strong>Ubicación:</strong> A unos 30 millones de años luz.</p><p><strong>Diámetro:</strong> Aproximadamente 175.000 años luz.</p><p><strong>Historia:</strong> Tiene un núcleo brillante y numerosos brazos espirales con regiones de formación estelar. Su estructura permite compararla con nuestra propia galaxia.</p><p><strong>Dato curioso:</strong> A menudo se la considera una especie de hermana mayor de la Vía Láctea.</p></div>
-<div class="galaxy"><h3>✨ Galaxia NGC 7331</h3><p><strong>Tipo:</strong> Galaxia espiral.</p><p><strong>Ubicación:</strong> A unos 40 millones de años luz.</p><p><strong>Diámetro:</strong> Aproximadamente 100.000 años luz.</p><p><strong>Historia:</strong> Presenta un disco espiral inclinado respecto a nuestra línea de visión. Sus brazos contienen estrellas, nubes de gas y polvo interestelar.</p><p><strong>Dato curioso:</strong> Es una de las galaxias más brillantes que no forman parte del catálogo Messier.</p></div>
-<div class="galaxy"><h3>🏰 Galaxia IC 1101</h3><p><strong>Tipo:</strong> Galaxia elíptica supergigante.</p><p><strong>Ubicación:</strong> A aproximadamente 1.000 millones de años luz.</p><p><strong>Diámetro:</strong> Su extensión puede alcanzar cientos de miles de años luz, dependiendo de cómo se mida.</p><p><strong>Historia:</strong> Se encuentra en el centro del cúmulo de galaxias Abell 2029. Contiene una enorme población de estrellas y se formó mediante la acumulación y fusión de otras galaxias.</p><p><strong>Dato curioso:</strong> Es considerada una de las galaxias más grandes conocidas, aunque su tamaño exacto es difícil de determinar.</p></div>
-<div class="galaxy"><h3>🌠 Galaxia ESO 137-001</h3><p><strong>Tipo:</strong> Galaxia espiral.</p><p><strong>Ubicación:</strong> A unos 220 millones de años luz.</p><p><strong>Diámetro:</strong> Su disco tiene varias decenas de miles de años luz.</p><p><strong>Historia:</strong> Se desplaza a través del gas caliente de un cúmulo de galaxias. La presión de ese gas arranca parte del material que la rodea y forma largas colas de gas.</p><p><strong>Dato curioso:</strong> En las colas de material que deja detrás se han detectado regiones donde pueden formarse nuevas estrellas.</p></div>
-<div class="galaxy"><h3>💥 Galaxias de las Antenas</h3><p><strong>Tipo:</strong> Dos galaxias espirales en interacción.</p><p><strong>Ubicación:</strong> A unos 45 millones de años luz.</p><p><strong>Diámetro:</strong> Sus componentes tienen decenas de miles de años luz.</p><p><strong>Historia:</strong> NGC 4038 y NGC 4039 están chocando e interactuando gravitacionalmente. Esta colisión ha generado largas colas de estrellas, gas y polvo que se extienden por el espacio.</p><p><strong>Dato curioso:</strong> Su nombre viene de las largas estructuras que recuerdan a las antenas de un insecto.</p></div>
-</section>
-<section id="agujeros-negros" class="galaxies black-holes">
-<h2>Explora los agujeros negros</h2><p>Descubre 20 objetos extremos del universo.</p>
-<div class="galaxy"><h3>⚫ ¿Qué es un agujero negro?</h3><p><strong>Definición:</strong> Es una región del espacio donde la gravedad es tan intensa que ni siquiera la luz puede escapar.</p><p><strong>Origen:</strong> Algunos se forman cuando estrellas muy masivas llegan al final de su vida.</p><p><strong>Dato curioso:</strong> No son aspiradoras cósmicas.</p></div>
-<div class="galaxy"><h3>🌌 Sagittarius A*</h3><p><strong>Ubicación:</strong> Centro de la Vía Láctea.</p><p><strong>Tipo:</strong> Supermasivo.</p><p><strong>Dato:</strong> Tiene unos cuatro millones de masas solares.</p></div>
-<div class="galaxy"><h3>🕳️ M87*</h3><p><strong>Ubicación:</strong> Galaxia Messier 87.</p><p><strong>Tipo:</strong> Supermasivo.</p><p><strong>Dato:</strong> Su sombra fue la primera fotografiada.</p></div>
-<div class="galaxy"><h3>🔭 TON 618</h3><p><strong>Ubicación:</strong> Cuásar lejano.</p><p><strong>Tipo:</strong> Supermasivo.</p><p><strong>Dato:</strong> Es uno de los agujeros negros más masivos conocidos.</p></div>
-<div class="galaxy"><h3>✨ Cygnus X-1</h3><p><strong>Ubicación:</strong> Constelación del Cisne.</p><p><strong>Tipo:</strong> Masa estelar.</p><p><strong>Dato:</strong> Fue uno de los primeros candidatos sólidos a agujero negro.</p></div>
-<div class="galaxy"><h3>🌠 Gaia BH1</h3><p><strong>Ubicación:</strong> Vía Láctea.</p><p><strong>Tipo:</strong> Masa estelar.</p><p><strong>Dato:</strong> Forma un sistema con una estrella compañera.</p></div>
-<div class="galaxy"><h3>🌠 Gaia BH3</h3><p><strong>Ubicación:</strong> Vía Láctea.</p><p><strong>Tipo:</strong> Masa estelar.</p><p><strong>Dato:</strong> Es uno de los agujeros negros estelares más masivos descubiertos en nuestra galaxia.</p></div>
-<div class="galaxy"><h3>💫 V404 Cygni</h3><p><strong>Ubicación:</strong> Constelación del Cisne.</p><p><strong>Tipo:</strong> Masa estelar.</p><p><strong>Dato:</strong> Es un sistema binario con actividad variable.</p></div>
-<div class="galaxy"><h3>⚡ GRS 1915+105</h3><p><strong>Ubicación:</strong> Vía Láctea.</p><p><strong>Tipo:</strong> Masa estelar.</p><p><strong>Dato:</strong> Es conocido por sus potentes chorros de materia.</p></div>
-<div class="galaxy"><h3>🌌 A0620-00</h3><p><strong>Ubicación:</strong> Vía Láctea.</p><p><strong>Tipo:</strong> Masa estelar.</p><p><strong>Dato:</strong> Es un sistema binario de rayos X.</p></div>
-<div class="galaxy"><h3>🚀 GRO J1655-40</h3><p><strong>Ubicación:</strong> Vía Láctea.</p><p><strong>Tipo:</strong> Masa estelar.</p><p><strong>Dato:</strong> Presenta chorros de materia a gran velocidad.</p></div>
-<div class="galaxy"><h3>🔵 XTE J1118+480</h3><p><strong>Ubicación:</strong> Vía Láctea.</p><p><strong>Tipo:</strong> Masa estelar.</p><p><strong>Dato:</strong> Es un sistema binario de rayos X.</p></div>
-<div class="galaxy"><h3>🌠 LMC X-1</h3><p><strong>Ubicación:</strong> Gran Nube de Magallanes.</p><p><strong>Tipo:</strong> Masa estelar.</p><p><strong>Dato:</strong> Tiene una estrella compañera masiva.</p></div>
-<div class="galaxy"><h3>🌠 LMC X-3</h3><p><strong>Ubicación:</strong> Gran Nube de Magallanes.</p><p><strong>Tipo:</strong> Masa estelar.</p><p><strong>Dato:</strong> Es una fuente de rayos X estudiada durante décadas.</p></div>
-<div class="galaxy"><h3>🏛️ NGC 1277</h3><p><strong>Ubicación:</strong> Galaxia NGC 1277.</p><p><strong>Tipo:</strong> Supermasivo.</p><p><strong>Dato:</strong> Su agujero negro central es extraordinariamente masivo.</p></div>
-<div class="galaxy"><h3>🌌 Holmberg 15A</h3><p><strong>Ubicación:</strong> Cúmulo de galaxias Abell 85.</p><p><strong>Tipo:</strong> Supermasivo.</p><p><strong>Dato:</strong> Su núcleo alberga un agujero negro gigantesco.</p></div>
-<div class="galaxy"><h3>🕰️ QSO J0313-1806</h3><p><strong>Ubicación:</strong> Universo temprano.</p><p><strong>Tipo:</strong> Supermasivo.</p><p><strong>Dato:</strong> Ya existía cuando el universo era muy joven.</p></div>
-<div class="galaxy"><h3>🔍 HLX-1</h3><p><strong>Ubicación:</strong> Galaxia ESO 243-49.</p><p><strong>Tipo:</strong> Candidato de masa intermedia.</p><p><strong>Dato:</strong> Es uno de los candidatos más estudiados de su categoría.</p></div>
-<div class="galaxy"><h3>🔍 3XMM J215022.4−055108</h3><p><strong>Ubicación:</strong> Cerca de una galaxia distante.</p><p><strong>Tipo:</strong> Candidato de masa intermedia.</p><p><strong>Dato:</strong> Fue detectado mediante observaciones de rayos X.</p></div>
-<div class="galaxy"><h3>🏛️ NGC 4261</h3><p><strong>Ubicación:</strong> Galaxia NGC 4261.</p><p><strong>Tipo:</strong> Supermasivo.</p><p><strong>Dato:</strong> Su núcleo produce enormes chorros de radio.</p></div>
-<div class="galaxy"><h3>🌌 M81*</h3><p><strong>Ubicación:</strong> Centro de la galaxia M81.</p><p><strong>Tipo:</strong> Supermasivo.</p><p><strong>Dato:</strong> Su núcleo galáctico es una fuente activa de radiación.</p></div>
-</section>
-<section id="exoplanetas" class="galaxies">
-<h2>Explora los exoplanetas</h2><p>Descubre mundos que orbitan estrellas más allá de nuestro sistema solar.</p>
-<div class="galaxy"><h3>🪐 Próxima Centauri b</h3><p><strong>Ubicación:</strong> A unos 4,2 años luz de la Tierra.</p><p><strong>Estrella:</strong> Próxima Centauri, una enana roja.</p><p><strong>Tipo:</strong> Exoplaneta probablemente rocoso.</p><p><strong>Dato curioso:</strong> Es uno de los exoplanetas conocidos más cercanos a nuestro sistema solar.</p></div>
-<div class="galaxy"><h3>🔥 51 Pegasi b</h3><p><strong>Ubicación:</strong> A unos 50 años luz.</p><p><strong>Estrella:</strong> 51 Pegasi.</p><p><strong>Tipo:</strong> Gigante gaseoso caliente.</p><p><strong>Dato curioso:</strong> Fue el primer exoplaneta descubierto orbitando una estrella similar al Sol.</p></div>
-<div class="galaxy"><h3>🌊 K2-18 b</h3><p><strong>Ubicación:</strong> A unos 124 años luz.</p><p><strong>Estrella:</strong> K2-18, una enana roja.</p><p><strong>Tipo:</strong> Subneptuno.</p><p><strong>Dato curioso:</strong> Se han estudiado señales químicas de su atmósfera con telescopios espaciales. Su posible habitabilidad continúa bajo investigación.</p></div>
-<div class="galaxy"><h3>💎 55 Cancri e</h3><p><strong>Ubicación:</strong> A unos 41 años luz.</p><p><strong>Estrella:</strong> 55 Cancri A.</p><p><strong>Tipo:</strong> Super-Tierra rocosa.</p><p><strong>Dato curioso:</strong> Su superficie podría estar cubierta por océanos de roca fundida debido a sus temperaturas extremas.</p></div>
-<div class="galaxy"><h3>🌍 TRAPPIST-1e</h3><p><strong>Ubicación:</strong> A unos 40 años luz.</p><p><strong>Estrella:</strong> TRAPPIST-1, una enana roja ultrafría.</p><p><strong>Tipo:</strong> Exoplaneta rocoso.</p><p><strong>Dato curioso:</strong> Forma parte de un sistema con siete planetas de tamaño parecido al de la Tierra.</p></div>
-</section>
-<section id="nebulosas" class="galaxies">
-<h2>Explora las nebulosas</h2><p>Regiones gigantescas de gas y polvo donde nacen y evolucionan las estrellas.</p>
-<div class="galaxy"><h3>🌟 Nebulosa de Orión</h3><p><strong>Catálogo:</strong> Messier 42.</p><p><strong>Ubicación:</strong> Constelación de Orión.</p><p><strong>Tipo:</strong> Nebulosa de emisión y región de formación estelar.</p><p><strong>Dato curioso:</strong> Es una de las regiones de formación de estrellas más estudiadas y puede observarse a simple vista bajo cielos oscuros.</p></div>
-<div class="galaxy"><h3>🕷️ Nebulosa de la Tarántula</h3><p><strong>Catálogo:</strong> 30 Doradus.</p><p><strong>Ubicación:</strong> Gran Nube de Magallanes.</p><p><strong>Tipo:</strong> Región de formación estelar.</p><p><strong>Dato curioso:</strong> Es una de las regiones de formación estelar más activas del Grupo Local.</p></div>
-<div class="galaxy"><h3>🦅 Nebulosa del Águila</h3><p><strong>Catálogo:</strong> Messier 16.</p><p><strong>Ubicación:</strong> Constelación de Serpens.</p><p><strong>Tipo:</strong> Nebulosa de emisión.</p><p><strong>Dato curioso:</strong> Contiene los famosos Pilares de la Creación, enormes columnas de gas y polvo.</p></div>
-<div class="galaxy"><h3>👁️ Nebulosa de la Hélice</h3><p><strong>Catálogo:</strong> NGC 7293.</p><p><strong>Ubicación:</strong> Constelación de Acuario.</p><p><strong>Tipo:</strong> Nebulosa planetaria.</p><p><strong>Dato curioso:</strong> Se formó cuando una estrella similar al Sol expulsó sus capas exteriores al final de su evolución.</p></div>
-<div class="galaxy"><h3>🏝️ Nebulosa de la Laguna</h3><p><strong>Catálogo:</strong> Messier 8.</p><p><strong>Ubicación:</strong> Constelación de Sagitario.</p><p><strong>Tipo:</strong> Nebulosa de emisión.</p><p><strong>Dato curioso:</strong> Contiene regiones donde el gas y el polvo se concentran para formar nuevas estrellas.</p></div>
-</section>
-<section id="exploracion" class="galaxies">
-<h2>Exploración espacial</h2><p>Conoce las misiones y los instrumentos que han ampliado nuestro conocimiento del universo.</p>
-<div class="galaxy"><h3>🚀 Voyager 1</h3><p><strong>Lanzamiento:</strong> 1977.</p><p><strong>Agencia:</strong> NASA.</p><p><strong>Misión:</strong> Explorar los planetas exteriores y estudiar el espacio interestelar.</p><p><strong>Dato curioso:</strong> Es el objeto construido por seres humanos que se encuentra más lejos de la Tierra.</p></div>
-<div class="galaxy"><h3>🛰️ Voyager 2</h3><p><strong>Lanzamiento:</strong> 1977.</p><p><strong>Agencia:</strong> NASA.</p><p><strong>Misión:</strong> Estudiar Júpiter, Saturno, Urano y Neptuno.</p><p><strong>Dato curioso:</strong> Es la única nave que ha visitado de cerca Urano y Neptuno.</p></div>
-<div class="galaxy"><h3>🔭 Telescopio Hubble</h3><p><strong>Lanzamiento:</strong> 1990.</p><p><strong>Agencia:</strong> NASA y ESA.</p><p><strong>Misión:</strong> Observar el universo desde la órbita terrestre.</p><p><strong>Dato curioso:</strong> Sus observaciones han ayudado a estudiar galaxias, nebulosas y la expansión del universo.</p></div>
-<div class="galaxy"><h3>🌌 Telescopio James Webb</h3><p><strong>Lanzamiento:</strong> 2021.</p><p><strong>Agencias:</strong> NASA, ESA y CSA.</p><p><strong>Misión:</strong> Observar el universo principalmente mediante luz infrarroja.</p><p><strong>Dato curioso:</strong> Puede estudiar galaxias muy lejanas y analizar las atmósferas de algunos exoplanetas.</p></div>
-<div class="galaxy"><h3>🔴 Perseverance</h3><p><strong>Llegada a Marte:</strong> 2021.</p><p><strong>Agencia:</strong> NASA.</p><p><strong>Misión:</strong> Investigar el cráter Jezero y buscar señales de antigua vida microbiana.</p><p><strong>Dato curioso:</strong> Recoge y almacena muestras de roca marciana para futuras misiones.</p></div>
-<div class="galaxy"><h3>🌕 Programa Artemis</h3><p><strong>Agencia:</strong> NASA y colaboradores internacionales.</p><p><strong>Objetivo:</strong> Llevar astronautas nuevamente a la Luna y desarrollar capacidades para futuras misiones.</p><p><strong>Importancia:</strong> Busca ampliar la exploración humana del espacio profundo.</p><p><strong>Dato curioso:</strong> El programa también prepara el camino para futuras misiones tripuladas a Marte.</p></div>
-</section>
-</main>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="COSMOS INFINITE: explora planetas, exoplanetas, galaxias, nebulosas, agujeros negros y misiones espaciales." name="description"/>
+  <meta content="#080b1c" name="theme-color"/>
+  <title>COSMOS INFINITE 2.1.0.1 | Explora lo desconocido</title>
+  <link href="style.css" rel="stylesheet"/>
 
-<!-- COMUNICADO DE COSMOS INFINITE -->
-<div id="cosmos-aviso-overlay" role="dialog" aria-modal="true" aria-labelledby="cosmos-aviso-titulo">
-<section id="cosmos-aviso">
-<button type="button" id="cosmos-aviso-cerrar" aria-label="Cerrar comunicado">&times;</button>
-<span id="cosmos-aviso-etiqueta">PAUSA TEMPORAL</span>
-<h2 id="cosmos-aviso-titulo">🚀 Hoy no hay actualización</h2>
-<p>Estimados exploradores del universo:</p>
-<p>Lamentamos informarles que hoy no habrá ninguna actualización de COSMOS INFINITE.</p>
-<p>El desarrollador se encuentra ocupado atendiendo asuntos de extrema importancia, como jugar Fortnite, Block Strike y discutir con Discord por razones que ni él mismo comprende.</p>
-<p>Por lo tanto, el desarrollo queda temporalmente en pausa. No es un error del sistema, no es un agujero negro y tampoco se nos perdió el código.</p>
-<p>Simplemente hoy hay mejores cosas que hacer. 💀</p>
-<p><strong>¿Tienes algún problema o encontraste un error?</strong> Presiona el botón de TikTok del desarrollador para reportarlo. No te quedes peleando con la pantalla, que no te va a responder.</p>
-<p>Gracias por tu comprensión y por seguir explorando lo desconocido.</p>
-<p class="cosmos-aviso-firma">Atentamente,<br>El desarrollador de COSMOS INFINITE.</p>
-<div id="cosmos-aviso-acciones">
-<a href="https://www.tiktok.com/@reyquesadilla4" target="_blank" rel="noopener noreferrer">TIKTOK DEL DESARROLLADOR</a>
-<button type="button" id="cosmos-aviso-aceptar">ENTENDIDO, VUELVE A JUGAR</button>
-</div>
-</section>
-</div>
+  <style>
+   #cosmos-aviso-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(3, 6, 20, .84);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+   }
 
-<!-- JAVASCRIPT -->
-<script src="script.js"></script>
-<script>
-(function(){
-const claveAviso="cosmosInfiniteAviso21201Cerrado";
-const overlay=document.getElementById("cosmos-aviso-overlay");
-const cerrar=document.getElementById("cosmos-aviso-cerrar");
-const aceptar=document.getElementById("cosmos-aviso-aceptar");
-if(!overlay||!cerrar||!aceptar)return;
-let avisoCerrado=false;
-try{avisoCerrado=localStorage.getItem(claveAviso)==="true"}catch(error){console.warn("No se pudo consultar el almacenamiento local.",error)}
-if(!avisoCerrado)overlay.classList.add("cosmos-aviso-visible");
-function cerrarAviso(){
-overlay.classList.remove("cosmos-aviso-visible");
-try{localStorage.setItem(claveAviso,"true")}catch(error){console.warn("No se pudo guardar el cierre del comunicado.",error)}
-}
-cerrar.addEventListener("click",cerrarAviso);
-aceptar.addEventListener("click",cerrarAviso);
-overlay.addEventListener("click",function(evento){if(evento.target===overlay)cerrarAviso()});
-document.addEventListener("keydown",function(evento){if(evento.key==="Escape"&&overlay.classList.contains("cosmos-aviso-visible"))cerrarAviso()});
-})();
-</script>
-</body>
+   #cosmos-aviso-overlay.cosmos-aviso-visible {
+    display: flex;
+   }
+
+   #cosmos-aviso-overlay.cosmos-aviso-oculto {
+    display: none !important;
+   }
+
+   #cosmos-aviso {
+    position: relative;
+    width: min(100%, 520px);
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 32px 26px 26px;
+    border: 1px solid rgba(111, 151, 255, .55);
+    border-radius: 20px;
+    background: linear-gradient(145deg, #111a38, #090e22 72%);
+    color: #f4f6ff;
+    text-align: center;
+    box-shadow: 0 0 35px rgba(70, 105, 255, .22), 0 18px 60px rgba(0, 0, 0, .5);
+    font-family: inherit;
+    animation: cosmosAvisoEntrada .28s ease-out;
+   }
+
+   @keyframes cosmosAvisoEntrada {
+    from {
+     opacity: 0;
+     transform: translateY(12px) scale(.98);
+    }
+
+    to {
+     opacity: 1;
+     transform: translateY(0) scale(1);
+    }
+   }
+
+   #cosmos-aviso-cerrar {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .09);
+    color: #fff;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+   }
+
+   #cosmos-aviso-cerrar:hover {
+    background: rgba(255, 255, 255, .18);
+   }
+
+   #cosmos-aviso-etiqueta {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 6px 12px;
+    border: 1px solid rgba(130, 165, 255, .35);
+    border-radius: 999px;
+    background: rgba(93, 126, 255, .13);
+    color: #b9caff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+   }
+
+   #cosmos-aviso h2 {
+    margin: 8px 0 16px;
+    color: #fff;
+    font-size: clamp(23px, 5vw, 30px);
+   }
+
+   #cosmos-aviso p {
+    margin: 0 0 13px;
+    color: #d6dcf3;
+    font-size: 15px;
+    line-height: 1.65;
+   }
+
+   #cosmos-aviso .cosmos-aviso-firma {
+    margin-top: 18px;
+    color: #aebfff;
+    font-weight: 700;
+   }
+
+   #cosmos-aviso-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 11px;
+    margin-top: 22px;
+   }
+
+   #cosmos-aviso-acciones a,
+   #cosmos-aviso-acciones button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 17px;
+    border: 1px solid rgba(142, 169, 255, .45);
+    border-radius: 10px;
+    background: #526ff0;
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .18s ease, filter .18s ease;
+   }
+
+   #cosmos-aviso-acciones a:hover,
+   #cosmos-aviso-acciones button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+   }
+
+   #cosmos-aviso-acciones button {
+    background: rgba(255, 255, 255, .09);
+   }
+
+   @media (max-width: 480px) {
+    #cosmos-aviso {
+     padding: 32px 19px 22px;
+    }
+
+    #cosmos-aviso p {
+     font-size: 14px;
+    }
+
+    #cosmos-aviso-acciones {
+     flex-direction: column;
+    }
+
+    #cosmos-aviso-acciones a,
+    #cosmos-aviso-acciones button {
+     width: 100%;
+    }
+   }
+  </style>
+ </head>
+
+ <body>
+
+  <nav aria-label="Navegación principal">
+   <a href="#inicio">INICIO</a>
+   <a href="#planetas">SISTEMA SOLAR</a>
+   <a href="#galaxias">GALAXIAS</a>
+   <a href="#agujeros-negros">AGUJEROS NEGROS</a>
+   <a href="#exoplanetas">EXOPLANETAS</a>
+   <a href="#nebulosas">NEBULOSAS</a>
+   <a href="#exploracion">EXPLORACIÓN</a>
+  </nav>
+
+  <header id="inicio">
+   <h1>COSMOS INFINITE 2.1.0.1</h1>
+   <p>Explora lo desconocido</p>
+  </header>
+
+  <main>
+
+   <section class="welcome">
+    <h2>Bienvenido al universo</h2>
+    <p>Un viaje por los misterios del espacio.</p>
+
+    <h2>El universo te espera</h2>
+    <p>Explora los misterios que esconde el cosmos.</p>
+   </section>
+
+   <section class="secret-terminal" aria-labelledby="titulo-terminal">
+    <h2 id="titulo-terminal">⌨️ TERMINAL COSMOS</h2>
+    <p>¿Has descubierto los secretos del universo?</p>
+
+    <input
+     type="text"
+     id="codigo-secreto"
+     placeholder="Escribe el código secreto..."
+     aria-label="Código secreto"
+     autocomplete="off"
+     spellcheck="false"
+    >
+
+    <button type="button" id="comprobar-codigo">
+     DESBLOQUEAR
+    </button>
+
+    <p id="respuesta-secreta" role="status" aria-live="polite"></p>
+   </section>
+
+   <section class="planets" id="planetas">
+    <h2>Explora el sistema solar</h2>
+    <p>Conoce los ocho mundos que orbitan nuestra estrella.</p>
+
+    <div class="planet">
+     <h3>☿ Mercurio</h3>
+     <p>Es el planeta más cercano al Sol y el más pequeño del sistema solar.</p>
+     <p><strong>Temperatura:</strong> puede alcanzar unos 430 °C durante el día y descender hasta -180 °C durante la noche.</p>
+     <p><strong>Duración del año:</strong> 88 días terrestres.</p>
+     <p><strong>Rotación:</strong> completa una vuelta sobre su eje en aproximadamente 59 días terrestres.</p>
+     <p><strong>Composición:</strong> posee un gran núcleo metálico y una superficie rocosa.</p>
+     <p><strong>Atmósfera:</strong> tiene una exosfera extremadamente delgada.</p>
+     <p><strong>Lunas:</strong> no tiene satélites naturales.</p>
+     <p><strong>Dato curioso:</strong> aunque está más cerca del Sol, no es el planeta más caliente.</p>
+    </div>
+
+    <div class="planet">
+     <h3>♀️ Venus</h3>
+     <p>Es el segundo planeta desde el Sol y posee una atmósfera extremadamente densa.</p>
+     <p><strong>Temperatura:</strong> aproximadamente 465 °C en su superficie.</p>
+     <p><strong>Duración del año:</strong> 225 días terrestres.</p>
+     <p><strong>Rotación:</strong> aproximadamente 243 días terrestres, en sentido contrario al de la mayoría de los planetas.</p>
+     <p><strong>Atmósfera:</strong> está compuesta principalmente por dióxido de carbono y posee nubes de ácido sulfúrico.</p>
+     <p><strong>Lunas:</strong> no tiene satélites naturales.</p>
+     <p><strong>Dato curioso:</strong> su día de rotación es más largo que su año.</p>
+    </div>
+
+    <div class="planet">
+     <h3>🌍 Tierra</h3>
+     <p>Es nuestro hogar y el único planeta conocido que alberga vida.</p>
+     <p><strong>Temperatura media:</strong> aproximadamente 15 °C en la superficie.</p>
+     <p><strong>Duración del año:</strong> 365,25 días terrestres.</p>
+     <p><strong>Rotación:</strong> aproximadamente 24 horas.</p>
+     <p><strong>Superficie:</strong> cerca del 71 % está cubierta de agua.</p>
+     <p><strong>Atmósfera:</strong> está compuesta principalmente por nitrógeno y oxígeno.</p>
+     <p><strong>Lunas:</strong> tiene un satélite natural, la Luna.</p>
+     <p><strong>Dato curioso:</strong> es el único mundo conocido con agua líquida estable en grandes cantidades sobre su superficie.</p>
+    </div>
+
+    <div class="planet">
+     <h3>♂️ Marte</h3>
+     <p>Es conocido como el planeta rojo debido al óxido de hierro presente en su superficie.</p>
+     <p><strong>Temperatura media:</strong> aproximadamente -65 °C.</p>
+     <p><strong>Duración del año:</strong> 687 días terrestres.</p>
+     <p><strong>Rotación:</strong> aproximadamente 24 horas y 37 minutos.</p>
+     <p><strong>Superficie:</strong> tiene volcanes, valles, cráteres y antiguos cauces de agua.</p>
+     <p><strong>Atmósfera:</strong> es delgada y está compuesta principalmente por dióxido de carbono.</p>
+     <p><strong>Lunas:</strong> Fobos y Deimos.</p>
+     <p><strong>Dato curioso:</strong> alberga Olympus Mons, uno de los volcanes más grandes conocidos del sistema solar.</p>
+    </div>
+
+    <div class="planet">
+     <h3>♃ Júpiter</h3>
+     <p>Es el planeta más grande del sistema solar y está compuesto principalmente por hidrógeno y helio.</p>
+     <p><strong>Temperatura:</strong> aproximadamente -110 °C en la parte superior de sus nubes.</p>
+     <p><strong>Duración del año:</strong> casi 11,86 años terrestres.</p>
+     <p><strong>Rotación:</strong> aproximadamente 9 horas y 56 minutos.</p>
+     <p><strong>Característica:</strong> posee la Gran Mancha Roja, una enorme tormenta atmosférica.</p>
+     <p><strong>Lunas:</strong> tiene numerosas lunas, entre ellas Europa, Ío, Ganímedes y Calisto.</p>
+     <p><strong>Dato curioso:</strong> Ganímedes, una de sus lunas, es más grande que Mercurio.</p>
+    </div>
+
+    <div class="planet">
+     <h3>♄ Saturno</h3>
+     <p>Es un gigante gaseoso famoso por su impresionante sistema de anillos.</p>
+     <p><strong>Temperatura:</strong> aproximadamente -140 °C en la parte superior de sus nubes.</p>
+     <p><strong>Duración del año:</strong> alrededor de 29,4 años terrestres.</p>
+     <p><strong>Rotación:</strong> aproximadamente 10 horas y media.</p>
+     <p><strong>Composición:</strong> principalmente hidrógeno y helio.</p>
+     <p><strong>Lunas:</strong> tiene numerosas lunas, como Titán y Encélado.</p>
+     <p><strong>Dato curioso:</strong> sus anillos están formados principalmente por partículas de hielo y fragmentos rocosos.</p>
+    </div>
+
+    <div class="planet">
+     <h3>♅ Urano</h3>
+     <p>Es un gigante helado con una atmósfera que contiene hidrógeno, helio y metano.</p>
+     <p><strong>Temperatura:</strong> puede alcanzar aproximadamente -224 °C en su atmósfera.</p>
+     <p><strong>Duración del año:</strong> 84 años terrestres.</p>
+     <p><strong>Rotación:</strong> aproximadamente 17 horas y 14 minutos.</p>
+     <p><strong>Característica:</strong> su eje está inclinado unos 98 grados, por lo que parece girar de lado.</p>
+     <p><strong>Lunas:</strong> tiene numerosas lunas, como Titania, Oberón y Miranda.</p>
+     <p><strong>Dato curioso:</strong> su color azul verdoso se debe principalmente al metano de su atmósfera.</p>
+    </div>
+
+    <div class="planet">
+     <h3>♆ Neptuno</h3>
+     <p>Es el planeta más lejano del Sol y un gigante helado de color azul.</p>
+     <p><strong>Temperatura:</strong> aproximadamente -200 °C en la parte superior de sus nubes.</p>
+     <p><strong>Duración del año:</strong> alrededor de 165 años terrestres.</p>
+     <p><strong>Rotación:</strong> aproximadamente 16 horas.</p>
+     <p><strong>Atmósfera:</strong> contiene hidrógeno, helio y metano.</p>
+     <p><strong>Lunas:</strong> tiene 16 lunas conocidas, entre ellas Tritón.</p>
+     <p><strong>Dato curioso:</strong> presenta algunos de los vientos más rápidos registrados en el sistema solar.</p>
+    </div>
+   </section>
+
+   <section id="galaxias" class="galaxies">
+    <h2>Explora las galaxias</h2>
+    <p>Veintidós maravillas del universo que esconden millones de historias.</p>
+
+    <div class="galaxy">
+     <h3>🌌 Vía Láctea</h3>
+     <p><strong>Tipo:</strong> Galaxia espiral barrada.</p>
+     <p><strong>Ubicación:</strong> Grupo Local.</p>
+     <p><strong>Diámetro:</strong> Aproximadamente 100.000 años luz.</p>
+     <p><strong>Historia:</strong> Es nuestra galaxia y contiene el sistema solar. Se formó hace más de 13.000 millones de años mediante la acumulación de gas, polvo y estrellas. Su estructura posee una barra central y varios brazos espirales.</p>
+     <p><strong>Dato curioso:</strong> Contiene cientos de miles de millones de estrellas y un agujero negro supermasivo llamado Sagitario A* en su centro.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌀 Galaxia de Andrómeda</h3>
+     <p><strong>Tipo:</strong> Galaxia espiral.</p>
+     <p><strong>Ubicación:</strong> A unos 2,5 millones de años luz.</p>
+     <p><strong>Diámetro:</strong> Aproximadamente 220.000 años luz.</p>
+     <p><strong>Historia:</strong> Es una de las galaxias grandes más cercanas a la Vía Láctea. Tiene brazos espirales, regiones de formación estelar y un núcleo muy brillante.</p>
+     <p><strong>Dato curioso:</strong> Se aproxima a la Vía Láctea y ambas galaxias interactuarán gravitacionalmente en el futuro.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🔺 Galaxia del Triángulo</h3>
+     <p><strong>Tipo:</strong> Galaxia espiral.</p>
+     <p><strong>Ubicación:</strong> A unos 2,7 millones de años luz.</p>
+     <p><strong>Diámetro:</strong> Aproximadamente 60.000 años luz.</p>
+     <p><strong>Historia:</strong> Forma parte del Grupo Local y es una de sus galaxias espirales más importantes. Posee numerosas regiones donde nacen nuevas estrellas.</p>
+     <p><strong>Dato curioso:</strong> También es conocida como Messier 33 o M33.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌀 Galaxia del Remolino</h3>
+     <p><strong>Tipo:</strong> Galaxia espiral.</p>
+     <p><strong>Ubicación:</strong> A unos 23 millones de años luz.</p>
+     <p><strong>Diámetro:</strong> Aproximadamente 60.000 años luz.</p>
+     <p><strong>Historia:</strong> Es famosa por sus brazos espirales bien definidos y por su interacción con una galaxia compañera más pequeña, que influye en su estructura.</p>
+     <p><strong>Dato curioso:</strong> También se conoce como Messier 51 y es uno de los ejemplos más conocidos de galaxias espirales.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🎩 Galaxia del Sombrero</h3>
+     <p><strong>Tipo:</strong> Galaxia espiral.</p>
+     <p><strong>Ubicación:</strong> A unos 30 millones de años luz.</p>
+     <p><strong>Diámetro:</strong> Aproximadamente 50.000 años luz.</p>
+     <p><strong>Historia:</strong> Su aspecto peculiar se debe a su gran bulbo central y a una banda oscura de polvo que rodea su disco. Su estructura combina características de galaxias espirales y elípticas.</p>
+     <p><strong>Dato curioso:</strong> Su apariencia recuerda a un sombrero visto de perfil. También recibe el nombre de M104.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>☁️ Gran Nube de Magallanes</h3>
+     <p><strong>Tipo:</strong> Galaxia irregular enana.</p>
+     <p><strong>Ubicación:</strong> A unos 160.000 años luz.</p>
+     <p><strong>Diámetro:</strong> Aproximadamente 14.000 años luz.</p>
+     <p><strong>Historia:</strong> Es una galaxia satélite de la Vía Láctea y contiene numerosas regiones de formación estelar. Su estructura ha sido influida por la gravedad de nuestra galaxia.</p>
+     <p><strong>Dato curioso:</strong> Alberga la enorme región de formación estelar conocida como nebulosa de la Tarántula.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>☁️ Pequeña Nube de Magallanes</h3>
+     <p><strong>Tipo:</strong> Galaxia irregular enana.</p>
+     <p><strong>Ubicación:</strong> A unos 200.000 años luz.</p>
+     <p><strong>Diámetro:</strong> Aproximadamente 7.000 años luz.</p>
+     <p><strong>Historia:</strong> Es otra galaxia satélite de la Vía Láctea y está relacionada gravitacionalmente con la Gran Nube de Magallanes. Su forma irregular se debe, en parte, a interacciones gravitacionales.</p>
+     <p><strong>Dato curioso:</strong> Es visible a simple vista desde regiones del hemisferio sur.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>⭕ Galaxia Rueda de Carro</h3>
+     <p><strong>Tipo:</strong> Galaxia anular.</p>
+     <p><strong>Ubicación:</strong> A unos 500 millones de años luz.</p>
+     <p><strong>Diámetro:</strong> Aproximadamente 150.000 años luz.</p>
+     <p><strong>Historia:</strong> Su forma se originó por una colisión galáctica que produjo ondas de formación estelar. La interacción transformó su estructura y creó un anillo exterior muy llamativo.</p>
+     <p><strong>Dato curioso:</strong> Su estructura recuerda a una rueda gigante en el espacio.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>👁️ Galaxia del Ojo Negro</h3>
+     <p><strong>Tipo:</strong> Galaxia espiral.</p>
+     <p><strong>Ubicación:</strong> A unos 17 millones de años luz.</p>
+     <p><strong>Diámetro:</strong> Aproximadamente 50.000 años luz.</p>
+     <p><strong>Historia:</strong> Su característica más llamativa es una enorme banda de polvo oscuro que atraviesa su región central y contrasta con el brillo de sus estrellas.</p>
+     <p><strong>Dato curioso:</strong> También se conoce como Messier 64 o M64.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🚬 Galaxia del Cigarro</h3>
+     <p><strong>Tipo:</strong> Galaxia irregular con intensa formación estelar.</p>
+     <p><strong>Ubicación:</strong> A unos 12 millones de años luz.</p>
+     <p><strong>Diámetro:</strong> Aproximadamente 40.000 años luz.</p>
+     <p><strong>Historia:</strong> Presenta una actividad extraordinaria de formación de estrellas. Los vientos generados por sus estrellas jóvenes expulsan gas y material hacia el espacio.</p>
+     <p><strong>Dato curioso:</strong> Su nombre se debe a su forma alargada. También se conoce como M82.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌠 Galaxia de Bode</h3>
+     <p><strong>Tipo:</strong> Galaxia espiral.</p>
+     <p><strong>Ubicación:</strong> A unos 12 millones de años luz.</p>
+     <p><strong>Diámetro:</strong> Aproximadamente 90.000 años luz.</p>
+     <p><strong>Historia:</strong> Es una galaxia espiral relativamente cercana que posee brazos bien definidos y un núcleo brillante. Interactúa gravitacionalmente con la Galaxia del Cigarro.</p>
+     <p><strong>Dato curioso:</strong> También recibe el nombre de Messier 81 y puede observarse con telescopios pequeños bajo buenas condiciones.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🗿 Galaxia del Escultor</h3>
+     <p><strong>Tipo:</strong> Galaxia espiral barrada.</p>
+     <p><strong>Ubicación:</strong> A unos 11 millones de años luz.</p>
+     <p><strong>Diámetro:</strong> Aproximadamente 90.000 años luz.</p>
+     <p><strong>Historia:</strong> Es una galaxia cercana con abundante gas y polvo. Sus regiones internas presentan una intensa actividad de formación estelar.</p>
+     <p><strong>Dato curioso:</strong> También se conoce como NGC 253 y es una de las galaxias más brillantes del cielo austral.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌻 Galaxia del Molinete</h3>
+     <p><strong>Tipo:</strong> Galaxia espiral de gran diseño.</p>
+     <p><strong>Ubicación:</strong> A unos 21 millones de años luz.</p>
+     <p><strong>Diámetro:</strong> Aproximadamente 170.000 años luz.</p>
+     <p><strong>Historia:</strong> Sus enormes brazos espirales contienen regiones de gas, polvo y estrellas jóvenes. Es un ejemplo destacado de una galaxia espiral bien desarrollada.</p>
+     <p><strong>Dato curioso:</strong> También se llama Messier 101 y es considerablemente más grande que la Vía Láctea.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌌 Centauro A</h3>
+     <p><strong>Tipo:</strong> Galaxia peculiar de tipo lenticular o elíptico.</p>
+     <p><strong>Ubicación:</strong> A unos 12 millones de años luz.</p>
+     <p><strong>Diámetro:</strong> Aproximadamente 60.000 años luz.</p>
+     <p><strong>Historia:</strong> Su aspecto se debe a una compleja estructura con una banda de polvo que atraviesa su centro. Posee un núcleo muy activo que emite radiación en distintas longitudes de onda.</p>
+     <p><strong>Dato curioso:</strong> Es una de las fuentes de radio más brillantes del cielo.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌌 Galaxia NGC 4945</h3>
+     <p><strong>Tipo:</strong> Galaxia espiral barrada.</p>
+     <p><strong>Ubicación:</strong> A unos 12 millones de años luz.</p>
+     <p><strong>Diámetro:</strong> Aproximadamente 90.000 años luz.</p>
+     <p><strong>Historia:</strong> Su disco contiene abundante gas y polvo. En su centro se encuentra un núcleo galáctico activo relacionado con un agujero negro supermasivo.</p>
+     <p><strong>Dato curioso:</strong> Es una de las galaxias más destacadas de la constelación de Centauro.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌀 Galaxia NGC 1300</h3>
+     <p><strong>Tipo:</strong> Galaxia espiral barrada.</p>
+     <p><strong>Ubicación:</strong> A unos 61 millones de años luz.</p>
+     <p><strong>Diámetro:</strong> Aproximadamente 100.000 años luz.</p>
+     <p><strong>Historia:</strong> Posee una barra central muy marcada desde cuyos extremos se extienden brazos espirales. Es estudiada para comprender cómo se organiza el material dentro de las galaxias.</p>
+     <p><strong>Dato curioso:</strong> Su estructura es uno de los ejemplos más claros de una galaxia espiral barrada.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌀 Galaxia NGC 1365</h3>
+     <p><strong>Tipo:</strong> Galaxia espiral barrada.</p>
+     <p><strong>Ubicación:</strong> A unos 56 millones de años luz.</p>
+     <p><strong>Diámetro:</strong> Aproximadamente 200.000 años luz.</p>
+     <p><strong>Historia:</strong> Forma parte del cúmulo de galaxias de Fornax. Su larga barra central canaliza gas hacia las regiones internas y contribuye a la actividad de su núcleo.</p>
+     <p><strong>Dato curioso:</strong> Es conocida como la Gran Galaxia Espiral Barrada por su estructura espectacular.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌌 Galaxia NGC 6744</h3>
+     <p><strong>Tipo:</strong> Galaxia espiral.</p>
+     <p><strong>Ubicación:</strong> A unos 30 millones de años luz.</p>
+     <p><strong>Diámetro:</strong> Aproximadamente 175.000 años luz.</p>
+     <p><strong>Historia:</strong> Tiene un núcleo brillante y numerosos brazos espirales con regiones de formación estelar. Su estructura permite compararla con nuestra propia galaxia.</p>
+     <p><strong>Dato curioso:</strong> A menudo se la considera una especie de hermana mayor de la Vía Láctea.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>✨ Galaxia NGC 7331</h3>
+     <p><strong>Tipo:</strong> Galaxia espiral.</p>
+     <p><strong>Ubicación:</strong> A unos 40 millones de años luz.</p>
+     <p><strong>Diámetro:</strong> Aproximadamente 100.000 años luz.</p>
+     <p><strong>Historia:</strong> Presenta un disco espiral inclinado respecto a nuestra línea de visión. Sus brazos contienen estrellas, nubes de gas y polvo interestelar.</p>
+     <p><strong>Dato curioso:</strong> Es una de las galaxias más brillantes que no forman parte del catálogo Messier.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🏰 Galaxia IC 1101</h3>
+     <p><strong>Tipo:</strong> Galaxia elíptica supergigante.</p>
+     <p><strong>Ubicación:</strong> A aproximadamente 1.000 millones de años luz.</p>
+     <p><strong>Diámetro:</strong> Su extensión puede alcanzar cientos de miles de años luz, dependiendo de cómo se mida.</p>
+     <p><strong>Historia:</strong> Se encuentra en el centro del cúmulo de galaxias Abell 2029. Contiene una enorme población de estrellas y se formó mediante la acumulación y fusión de otras galaxias.</p>
+     <p><strong>Dato curioso:</strong> Es considerada una de las galaxias más grandes conocidas, aunque su tamaño exacto es difícil de determinar.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌠 Galaxia ESO 137-001</h3>
+     <p><strong>Tipo:</strong> Galaxia espiral.</p>
+     <p><strong>Ubicación:</strong> A unos 220 millones de años luz.</p>
+     <p><strong>Diámetro:</strong> Su disco tiene varias decenas de miles de años luz.</p>
+     <p><strong>Historia:</strong> Se desplaza a través del gas caliente de un cúmulo de galaxias. La presión de ese gas arranca parte del material que la rodea y forma largas colas de gas.</p>
+     <p><strong>Dato curioso:</strong> En las colas de material que deja detrás se han detectado regiones donde pueden formarse nuevas estrellas.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>💥 Galaxias de las Antenas</h3>
+     <p><strong>Tipo:</strong> Dos galaxias espirales en interacción.</p>
+     <p><strong>Ubicación:</strong> A unos 45 millones de años luz.</p>
+     <p><strong>Diámetro:</strong> Sus componentes tienen decenas de miles de años luz.</p>
+     <p><strong>Historia:</strong> NGC 4038 y NGC 4039 están chocando e interactuando gravitacionalmente. Esta colisión ha generado largas colas de estrellas, gas y polvo que se extienden por el espacio.</p>
+     <p><strong>Dato curioso:</strong> Su nombre viene de las largas estructuras que recuerdan a las antenas de un insecto.</p>
+    </div>
+   </section>
+
+   <section id="agujeros-negros" class="galaxies black-holes">
+    <h2>Explora los agujeros negros</h2>
+    <p>Descubre 20 objetos extremos del universo.</p>
+
+    <div class="galaxy">
+     <h3>⚫ ¿Qué es un agujero negro?</h3>
+     <p><strong>Definición:</strong> Es una región del espacio donde la gravedad es tan intensa que ni siquiera la luz puede escapar.</p>
+     <p><strong>Origen:</strong> Algunos se forman cuando estrellas muy masivas llegan al final de su vida.</p>
+     <p><strong>Dato curioso:</strong> No son aspiradoras cósmicas.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌌 Sagittarius A*</h3>
+     <p><strong>Ubicación:</strong> Centro de la Vía Láctea.</p>
+     <p><strong>Tipo:</strong> Supermasivo.</p>
+     <p><strong>Dato:</strong> Tiene unos cuatro millones de masas solares.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🕳️ M87*</h3>
+     <p><strong>Ubicación:</strong> Galaxia Messier 87.</p>
+     <p><strong>Tipo:</strong> Supermasivo.</p>
+     <p><strong>Dato:</strong> Su sombra fue la primera fotografiada.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🔭 TON 618</h3>
+     <p><strong>Ubicación:</strong> Cuásar lejano.</p>
+     <p><strong>Tipo:</strong> Supermasivo.</p>
+     <p><strong>Dato:</strong> Es uno de los agujeros negros más masivos conocidos.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>✨ Cygnus X-1</h3>
+     <p><strong>Ubicación:</strong> Constelación del Cisne.</p>
+     <p><strong>Tipo:</strong> Masa estelar.</p>
+     <p><strong>Dato:</strong> Fue uno de los primeros candidatos sólidos a agujero negro.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌠 Gaia BH1</h3>
+     <p><strong>Ubicación:</strong> Vía Láctea.</p>
+     <p><strong>Tipo:</strong> Masa estelar.</p>
+     <p><strong>Dato:</strong> Forma un sistema con una estrella compañera.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌠 Gaia BH3</h3>
+     <p><strong>Ubicación:</strong> Vía Láctea.</p>
+     <p><strong>Tipo:</strong> Masa estelar.</p>
+     <p><strong>Dato:</strong> Es uno de los agujeros negros estelares más masivos descubiertos en nuestra galaxia.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>💫 V404 Cygni</h3>
+     <p><strong>Ubicación:</strong> Constelación del Cisne.</p>
+     <p><strong>Tipo:</strong> Masa estelar.</p>
+     <p><strong>Dato:</strong> Es un sistema binario con actividad variable.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>⚡ GRS 1915+105</h3>
+     <p><strong>Ubicación:</strong> Vía Láctea.</p>
+     <p><strong>Tipo:</strong> Masa estelar.</p>
+     <p><strong>Dato:</strong> Es conocido por sus potentes chorros de materia.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌌 A0620-00</h3>
+     <p><strong>Ubicación:</strong> Vía Láctea.</p>
+     <p><strong>Tipo:</strong> Masa estelar.</p>
+     <p><strong>Dato:</strong> Es un sistema binario de rayos X.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🚀 GRO J1655-40</h3>
+     <p><strong>Ubicación:</strong> Vía Láctea.</p>
+     <p><strong>Tipo:</strong> Masa estelar.</p>
+     <p><strong>Dato:</strong> Presenta chorros de materia a gran velocidad.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🔵 XTE J1118+480</h3>
+     <p><strong>Ubicación:</strong> Vía Láctea.</p>
+     <p><strong>Tipo:</strong> Masa estelar.</p>
+     <p><strong>Dato:</strong> Es un sistema binario de rayos X.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌠 LMC X-1</h3>
+     <p><strong>Ubicación:</strong> Gran Nube de Magallanes.</p>
+     <p><strong>Tipo:</strong> Masa estelar.</p>
+     <p><strong>Dato:</strong> Tiene una estrella compañera masiva.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌠 LMC X-3</h3>
+     <p><strong>Ubicación:</strong> Gran Nube de Magallanes.</p>
+     <p><strong>Tipo:</strong> Masa estelar.</p>
+     <p><strong>Dato:</strong> Es una fuente de rayos X estudiada durante décadas.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🏛️ NGC 1277</h3>
+     <p><strong>Ubicación:</strong> Galaxia NGC 1277.</p>
+     <p><strong>Tipo:</strong> Supermasivo.</p>
+     <p><strong>Dato:</strong> Su agujero negro central es extraordinariamente masivo.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌌 Holmberg 15A</h3>
+     <p><strong>Ubicación:</strong> Cúmulo de galaxias Abell 85.</p>
+     <p><strong>Tipo:</strong> Supermasivo.</p>
+     <p><strong>Dato:</strong> Su núcleo alberga un agujero negro gigantesco.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🕰️ QSO J0313-1806</h3>
+     <p><strong>Ubicación:</strong> Universo temprano.</p>
+     <p><strong>Tipo:</strong> Supermasivo.</p>
+     <p><strong>Dato:</strong> Ya existía cuando el universo era muy joven.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🔍 HLX-1</h3>
+     <p><strong>Ubicación:</strong> Galaxia ESO 243-49.</p>
+     <p><strong>Tipo:</strong> Candidato de masa intermedia.</p>
+     <p><strong>Dato:</strong> Es uno de los candidatos más estudiados de su categoría.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🔍 3XMM J215022.4−055108</h3>
+     <p><strong>Ubicación:</strong> Cerca de una galaxia distante.</p>
+     <p><strong>Tipo:</strong> Candidato de masa intermedia.</p>
+     <p><strong>Dato:</strong> Fue detectado mediante observaciones de rayos X.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🏛️ NGC 4261</h3>
+     <p><strong>Ubicación:</strong> Galaxia NGC 4261.</p>
+     <p><strong>Tipo:</strong> Supermasivo.</p>
+     <p><strong>Dato:</strong> Su núcleo produce enormes chorros de radio.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌌 M81*</h3>
+     <p><strong>Ubicación:</strong> Centro de la galaxia M81.</p>
+     <p><strong>Tipo:</strong> Supermasivo.</p>
+     <p><strong>Dato:</strong> Su núcleo galáctico es una fuente activa de radiación.</p>
+    </div>
+   </section>
+
+   <section id="exoplanetas" class="galaxies">
+    <h2>Explora los exoplanetas</h2>
+    <p>Descubre mundos que orbitan estrellas más allá de nuestro sistema solar.</p>
+
+    <div class="galaxy">
+     <h3>🪐 Próxima Centauri b</h3>
+     <p><strong>Ubicación:</strong> A unos 4,2 años luz de la Tierra.</p>
+     <p><strong>Estrella:</strong> Próxima Centauri, una enana roja.</p>
+     <p><strong>Tipo:</strong> Exoplaneta probablemente rocoso.</p>
+     <p><strong>Dato curioso:</strong> Es uno de los exoplanetas conocidos más cercanos a nuestro sistema solar.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🔥 51 Pegasi b</h3>
+     <p><strong>Ubicación:</strong> A unos 50 años luz.</p>
+     <p><strong>Estrella:</strong> 51 Pegasi.</p>
+     <p><strong>Tipo:</strong> Gigante gaseoso caliente.</p>
+     <p><strong>Dato curioso:</strong> Fue el primer exoplaneta descubierto orbitando una estrella similar al Sol.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌊 K2-18 b</h3>
+     <p><strong>Ubicación:</strong> A unos 124 años luz.</p>
+     <p><strong>Estrella:</strong> K2-18, una enana roja.</p>
+     <p><strong>Tipo:</strong> Subneptuno.</p>
+     <p><strong>Dato curioso:</strong> Se han estudiado señales químicas de su atmósfera con telescopios espaciales. Su posible habitabilidad continúa bajo investigación.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>💎 55 Cancri e</h3>
+     <p><strong>Ubicación:</strong> A unos 41 años luz.</p>
+     <p><strong>Estrella:</strong> 55 Cancri A.</p>
+     <p><strong>Tipo:</strong> Super-Tierra rocosa.</p>
+     <p><strong>Dato curioso:</strong> Su superficie podría estar cubierta por océanos de roca fundida debido a sus temperaturas extremas.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌍 TRAPPIST-1e</h3>
+     <p><strong>Ubicación:</strong> A unos 40 años luz.</p>
+     <p><strong>Estrella:</strong> TRAPPIST-1, una enana roja ultrafría.</p>
+     <p><strong>Tipo:</strong> Exoplaneta rocoso.</p>
+     <p><strong>Dato curioso:</strong> Forma parte de un sistema con siete planetas de tamaño parecido al de la Tierra.</p>
+    </div>
+   </section>
+
+   <section id="nebulosas" class="galaxies">
+    <h2>Explora las nebulosas</h2>
+    <p>Regiones gigantescas de gas y polvo donde nacen y evolucionan las estrellas.</p>
+
+    <div class="galaxy">
+     <h3>🌟 Nebulosa de Orión</h3>
+     <p><strong>Catálogo:</strong> Messier 42.</p>
+     <p><strong>Ubicación:</strong> Constelación de Orión.</p>
+     <p><strong>Tipo:</strong> Nebulosa de emisión y región de formación estelar.</p>
+     <p><strong>Dato curioso:</strong> Es una de las regiones de formación de estrellas más estudiadas y puede observarse a simple vista bajo cielos oscuros.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🕷️ Nebulosa de la Tarántula</h3>
+     <p><strong>Catálogo:</strong> 30 Doradus.</p>
+     <p><strong>Ubicación:</strong> Gran Nube de Magallanes.</p>
+     <p><strong>Tipo:</strong> Región de formación estelar.</p>
+     <p><strong>Dato curioso:</strong> Es una de las regiones de formación estelar más activas del Grupo Local.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🦅 Nebulosa del Águila</h3>
+     <p><strong>Catálogo:</strong> Messier 16.</p>
+     <p><strong>Ubicación:</strong> Constelación de Serpens.</p>
+     <p><strong>Tipo:</strong> Nebulosa de emisión.</p>
+     <p><strong>Dato curioso:</strong> Contiene los famosos Pilares de la Creación, enormes columnas de gas y polvo.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>👁️ Nebulosa de la Hélice</h3>
+     <p><strong>Catálogo:</strong> NGC 7293.</p>
+     <p><strong>Ubicación:</strong> Constelación de Acuario.</p>
+     <p><strong>Tipo:</strong> Nebulosa planetaria.</p>
+     <p><strong>Dato curioso:</strong> Se formó cuando una estrella similar al Sol expulsó sus capas exteriores al final de su evolución.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🏝️ Nebulosa de la Laguna</h3>
+     <p><strong>Catálogo:</strong> Messier 8.</p>
+     <p><strong>Ubicación:</strong> Constelación de Sagitario.</p>
+     <p><strong>Tipo:</strong> Nebulosa de emisión.</p>
+     <p><strong>Dato curioso:</strong> Contiene regiones donde el gas y el polvo se concentran para formar nuevas estrellas.</p>
+    </div>
+   </section>
+
+   <section id="exploracion" class="galaxies">
+    <h2>Exploración espacial</h2>
+    <p>Conoce las misiones y los instrumentos que han ampliado nuestro conocimiento del universo.</p>
+
+    <div class="galaxy">
+     <h3>🚀 Voyager 1</h3>
+     <p><strong>Lanzamiento:</strong> 1977.</p>
+     <p><strong>Agencia:</strong> NASA.</p>
+     <p><strong>Misión:</strong> Explorar los planetas exteriores y estudiar el espacio interestelar.</p>
+     <p><strong>Dato curioso:</strong> Es el objeto construido por seres humanos que se encuentra más lejos de la Tierra.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🛰️ Voyager 2</h3>
+     <p><strong>Lanzamiento:</strong> 1977.</p>
+     <p><strong>Agencia:</strong> NASA.</p>
+     <p><strong>Misión:</strong> Estudiar Júpiter, Saturno, Urano y Neptuno.</p>
+     <p><strong>Dato curioso:</strong> Es la única nave que ha visitado de cerca Urano y Neptuno.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🔭 Telescopio Hubble</h3>
+     <p><strong>Lanzamiento:</strong> 1990.</p>
+     <p><strong>Agencia:</strong> NASA y ESA.</p>
+     <p><strong>Misión:</strong> Observar el universo desde la órbita terrestre.</p>
+     <p><strong>Dato curioso:</strong> Sus observaciones han ayudado a estudiar galaxias, nebulosas y la expansión del universo.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌌 Telescopio James Webb</h3>
+     <p><strong>Lanzamiento:</strong> 2021.</p>
+     <p><strong>Agencias:</strong> NASA, ESA y CSA.</p>
+     <p><strong>Misión:</strong> Observar el universo principalmente mediante luz infrarroja.</p>
+     <p><strong>Dato curioso:</strong> Puede estudiar galaxias muy lejanas y analizar las atmósferas de algunos exoplanetas.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🔴 Perseverance</h3>
+     <p><strong>Llegada a Marte:</strong> 2021.</p>
+     <p><strong>Agencia:</strong> NASA.</p>
+     <p><strong>Misión:</strong> Investigar el cráter Jezero y buscar señales de antigua vida microbiana.</p>
+     <p><strong>Dato curioso:</strong> Recoge y almacena muestras de roca marciana para futuras misiones.</p>
+    </div>
+
+    <div class="galaxy">
+     <h3>🌕 Programa Artemis</h3>
+     <p><strong>Agencia:</strong> NASA y colaboradores internacionales.</p>
+     <p><strong>Objetivo:</strong> Llevar astronautas nuevamente a la Luna y desarrollar capacidades para futuras misiones.</p>
+     <p><strong>Importancia:</strong> Busca ampliar la exploración humana del espacio profundo.</p>
+     <p><strong>Dato curioso:</strong> El programa también prepara el camino para futuras misiones tripuladas a Marte.</p>
+    </div>
+   </section>
+
+  </main>
+
+  <!-- COMUNICADO DE COSMOS INFINITE -->
+
+  <div
+   id="cosmos-aviso-overlay"
+   role="dialog"
+   aria-modal="true"
+   aria-labelledby="cosmos-aviso-titulo"
+  >
+   <section id="cosmos-aviso">
+
+    <button
+     type="button"
+     id="cosmos-aviso-cerrar"
+     aria-label="Cerrar comunicado"
+    >
+     &times;
+    </button>
+
+    <span id="cosmos-aviso-etiqueta">
+     PAUSA TEMPORAL
+    </span>
+
+    <h2 id="cosmos-aviso-titulo">
+     🚀 Hoy no hay actualización
+    </h2>
+
+    <p>
+     Estimados exploradores del universo:
+    </p>
+
+    <p>
+     Por ahora no hay ninguna actualización nueva de COSMOS INFINITE.
+    </p>
+
+    <p>
+     Bueno... creemos que mañana podría llegar una nueva actualización.
+     O tal vez no. El desarrollador todavía no tiene nada confirmado. 💀
+    </p>
+
+    <p>
+     Mientras tanto, seguimos preparando cosas para este pequeño universo.
+    </p>
+
+    <p>
+     Gracias por seguir explorando lo desconocido y acompañarnos en esta aventura.
+    </p>
+
+    <p class="cosmos-aviso-firma">
+     Atentamente,
+     <br>
+     El desarrollador de COSMOS INFINITE.
+    </p>
+
+    <div id="cosmos-aviso-acciones">
+
+     <a
+      href="https://www.tiktok.com/@reyquesadilla4"
+      target="_blank"
+      rel="noopener noreferrer"
+     >
+      TIKTOK DEL DESARROLLADOR
+     </a>
+
+     <button type="button" id="cosmos-aviso-aceptar">
+      ENTENDIDO
+     </button>
+
+    </div>
+   </section>
+  </div>
+
+  <!-- JAVASCRIPT -->
+
+  <script src="script.js"></script>
+
+  <script>
+   (function () {
+    const overlay = document.getElementById("cosmos-aviso-overlay");
+    const cerrar = document.getElementById("cosmos-aviso-cerrar");
+    const aceptar = document.getElementById("cosmos-aviso-aceptar");
+
+    if (!overlay || !cerrar || !aceptar) {
+     console.error("No se encontraron los elementos del anuncio de COSMOS INFINITE.");
+     return;
+    }
+
+    function cerrarAviso() {
+     overlay.classList.add("cosmos-aviso-oculto");
+    }
+
+    cerrar.addEventListener("click", cerrarAviso);
+    aceptar.addEventListener("click", cerrarAviso);
+
+    overlay.addEventListener("click", function (evento) {
+     if (evento.target === overlay) {
+      cerrarAviso();
+     }
+    });
+
+    document.addEventListener("keydown", function (evento) {
+     if (evento.key === "Escape") {
+      cerrarAviso();
+     }
+    });
+   })();
+  </script>
+
+ </body>
 </html>
