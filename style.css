@@ -1,3 +1,4 @@
+
 /* =====================================
    COSMOS INFINITE - ESTILO PRINCIPAL
 ===================================== */
@@ -43,10 +44,7 @@ section {
 header {
     text-align: center;
     padding: 90px 20px;
-    background: radial-gradient(circle at center,
-            #303d91,
-            #111735 55%,
-            #030511);
+    background: radial-gradient(circle at center, #303d91, #111735 55%, #030511);
     border-bottom: 1px solid #526cff;
 }
 
@@ -54,10 +52,7 @@ header h1 {
     font-size: 55px;
     color: #bdc9ff;
     letter-spacing: 6px;
-    text-shadow:
-        0 0 12px #657aff,
-        0 0 30px #5168ff,
-        0 0 55px #344bff;
+    text-shadow: 0 0 12px #657aff, 0 0 30px #5168ff, 0 0 55px #344bff;
     animation: brillo-titulo 3s infinite alternate;
 }
 
@@ -68,17 +63,12 @@ header p {
     letter-spacing: 2px;
 }
 
-/* ANIMACIÓN DEL TÍTULO */
-
 @keyframes brillo-titulo {
     from {
         text-shadow: 0 0 10px #657aff;
     }
-
     to {
-        text-shadow:
-            0 0 20px #657aff,
-            0 0 45px #5168ff;
+        text-shadow: 0 0 20px #657aff, 0 0 45px #5168ff;
     }
 }
 
@@ -126,9 +116,7 @@ nav a {
 
 nav a:hover {
     color: white;
-    text-shadow:
-        0 0 12px #657aff,
-        0 0 25px #657aff;
+    text-shadow: 0 0 12px #657aff, 0 0 25px #657aff;
     transform: translateY(-3px);
 }
 
@@ -145,7 +133,7 @@ nav a:hover {
 }
 
 .planets h2,
-.planets>p {
+.planets > p {
     grid-column: 1 / -1;
 }
 
@@ -155,7 +143,7 @@ nav a:hover {
     text-shadow: 0 0 15px #657aff;
 }
 
-.planets>p {
+.planets > p {
     color: #aaa4e8;
     font-size: 18px;
 }
@@ -167,19 +155,14 @@ nav a:hover {
     padding: 28px;
     width: 100%;
     box-shadow: 0 0 15px rgba(65, 105, 225, 0.2);
-    transition:
-        transform 0.35s ease,
-        box-shadow 0.35s ease,
-        border-color 0.35s ease;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
     animation: aparecer-tarjeta 0.7s ease both;
 }
 
 .planet:hover {
     transform: translateY(-10px) scale(1.025);
     border-color: #a9baff;
-    box-shadow:
-        0 0 20px #5168ff,
-        0 0 40px rgba(81, 104, 255, 0.4);
+    box-shadow: 0 0 20px #5168ff, 0 0 40px rgba(81, 104, 255, 0.4);
 }
 
 .planet h3 {
@@ -199,39 +182,14 @@ nav a:hover {
     margin-bottom: 12px;
 }
 
-/* COLORES INDIVIDUALES DE PLANETAS */
-
-.planet:nth-of-type(1) {
-    border-color: #aaa;
-}
-
-.planet:nth-of-type(2) {
-    border-color: #e6a15c;
-}
-
-.planet:nth-of-type(3) {
-    border-color: #3498db;
-}
-
-.planet:nth-of-type(4) {
-    border-color: #d35400;
-}
-
-.planet:nth-of-type(5) {
-    border-color: #d9a066;
-}
-
-.planet:nth-of-type(6) {
-    border-color: #e6d5a8;
-}
-
-.planet:nth-of-type(7) {
-    border-color: #54d6d6;
-}
-
-.planet:nth-of-type(8) {
-    border-color: #4169e1;
-}
+.planet:nth-of-type(1) { border-color: #aaa; }
+.planet:nth-of-type(2) { border-color: #e6a15c; }
+.planet:nth-of-type(3) { border-color: #3498db; }
+.planet:nth-of-type(4) { border-color: #d35400; }
+.planet:nth-of-type(5) { border-color: #d9a066; }
+.planet:nth-of-type(6) { border-color: #e6d5a8; }
+.planet:nth-of-type(7) { border-color: #54d6d6; }
+.planet:nth-of-type(8) { border-color: #4169e1; }
 
 /* =====================================
    GALAXIAS
@@ -246,19 +204,17 @@ nav a:hover {
 }
 
 .galaxies h2,
-.galaxies>p {
+.galaxies > p {
     grid-column: 1 / -1;
 }
 
 .galaxies h2 {
     color: #bdc9ff;
     font-size: 35px;
-    text-shadow:
-        0 0 12px #657aff,
-        0 0 25px #5168ff;
+    text-shadow: 0 0 12px #657aff, 0 0 25px #5168ff;
 }
 
-.galaxies>p {
+.galaxies > p {
     color: #aaa4e8;
     font-size: 18px;
 }
@@ -269,19 +225,14 @@ nav a:hover {
     border-radius: 20px;
     padding: 28px;
     box-shadow: 0 0 15px rgba(101, 122, 255, 0.2);
-    transition:
-        transform 0.35s ease,
-        box-shadow 0.35s ease,
-        border-color 0.35s ease;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
     animation: aparecer-tarjeta 0.7s ease both;
 }
 
 .galaxy:hover {
     transform: translateY(-10px) scale(1.025);
     border-color: #b2c0ff;
-    box-shadow:
-        0 0 20px #657aff,
-        0 0 40px rgba(101, 122, 255, 0.4);
+    box-shadow: 0 0 20px #657aff, 0 0 40px rgba(101, 122, 255, 0.4);
 }
 
 .galaxy h3 {
@@ -304,7 +255,6 @@ nav a:hover {
         opacity: 0;
         transform: translateY(20px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -317,14 +267,15 @@ nav a:hover {
 
 .black-holes {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
     padding: 60px 50px;
     text-align: center;
+    align-items: stretch;
 }
 
 .black-holes h2,
-.black-holes>p {
+.black-holes > p {
     grid-column: 1 / -1;
 }
 
@@ -334,8 +285,450 @@ nav a:hover {
     text-shadow: 0 0 15px #657aff;
 }
 
-/* Se conservan los bloques existentes de agujeros negros.
-   No se modifican sus contenidos. */
+.black-holes > p {
+    color: #aaa4e8;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.black-hole {
+    min-width: 0;
+    width: 100%;
+    padding: 28px;
+    border-radius: 20px;
+    border: 1px solid #9568dc;
+    background: radial-gradient(circle at 50% 0%, rgba(130, 65, 210, 0.2), transparent 55%), linear-gradient(145deg, #211638, #090b20 75%);
+    box-shadow: 0 0 18px rgba(150, 90, 255, 0.16);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    animation: aparecer-tarjeta 0.7s ease both;
+}
+
+.black-hole:hover {
+    transform: translateY(-8px);
+    border-color: #d2aaff;
+    box-shadow: 0 0 22px rgba(170, 100, 255, 0.55), 0 0 45px rgba(120, 65, 220, 0.2);
+}
+
+.black-hole h3 {
+    color: #dfc5ff;
+    font-size: 23px;
+    margin-bottom: 16px;
+    text-shadow: 0 0 12px rgba(170, 110, 255, 0.6);
+}
+
+.black-hole p {
+    color: #d7d0e8;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+/* =====================================
+   EXOPLANETAS
+===================================== */
+
+.exoplanets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    padding: 60px 50px;
+    text-align: center;
+    align-items: stretch;
+}
+
+.exoplanets h2,
+.exoplanets > p {
+    grid-column: 1 / -1;
+}
+
+.exoplanets h2 {
+    color: #bdc9ff;
+    font-size: 35px;
+    text-shadow: 0 0 15px #657aff;
+}
+
+.exoplanets > p {
+    color: #aaa4e8;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.exoplanet {
+    min-width: 0;
+    width: 100%;
+    padding: 28px;
+    border-radius: 20px;
+    border: 1px solid #4d9cbd;
+    background: radial-gradient(circle at 80% 0%, rgba(65, 190, 220, 0.16), transparent 55%), linear-gradient(145deg, #102b43, #090f25 75%);
+    box-shadow: 0 0 16px rgba(65, 190, 220, 0.13);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    animation: aparecer-tarjeta 0.7s ease both;
+}
+
+.exoplanet:hover {
+    transform: translateY(-8px);
+    border-color: #8deaff;
+    box-shadow: 0 0 22px rgba(75, 200, 255, 0.4), 0 0 42px rgba(50, 130, 220, 0.18);
+}
+
+.exoplanet h3 {
+    color: #a9eaff;
+    font-size: 23px;
+    margin-bottom: 16px;
+    text-shadow: 0 0 12px rgba(90, 200, 255, 0.5);
+}
+
+.exoplanet p {
+    color: #d1e2f2;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+/* =====================================
+   NEBULOSAS
+===================================== */
+
+.nebulae {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    padding: 60px 50px;
+    text-align: center;
+    align-items: stretch;
+}
+
+.nebulae h2,
+.nebulae > p {
+    grid-column: 1 / -1;
+}
+
+.nebulae h2 {
+    color: #bdc9ff;
+    font-size: 35px;
+    text-shadow: 0 0 15px #657aff;
+}
+
+.nebulae > p {
+    color: #aaa4e8;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.nebula {
+    min-width: 0;
+    width: 100%;
+    padding: 28px;
+    border-radius: 20px;
+    border: 1px solid #a36acb;
+    background: radial-gradient(circle at 20% 0%, rgba(190, 90, 210, 0.2), transparent 55%), linear-gradient(145deg, #28183f, #0c1028 75%);
+    box-shadow: 0 0 16px rgba(180, 100, 220, 0.15);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    animation: aparecer-tarjeta 0.7s ease both;
+}
+
+.nebula:hover {
+    transform: translateY(-8px);
+    border-color: #e0aaff;
+    box-shadow: 0 0 22px rgba(205, 120, 255, 0.4), 0 0 42px rgba(150, 70, 220, 0.18);
+}
+
+.nebula h3 {
+    color: #e0baff;
+    font-size: 23px;
+    margin-bottom: 16px;
+    text-shadow: 0 0 12px rgba(190, 110, 255, 0.5);
+}
+
+.nebula p {
+    color: #e0d5ef;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+/* =====================================
+   EXPLORACIÓN / MISIONES
+===================================== */
+
+.exploration {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    padding: 60px 50px;
+    text-align: center;
+}
+
+.exploration h2,
+.exploration > p {
+    grid-column: 1 / -1;
+}
+
+.mission {
+    min-width: 0;
+    padding: 26px;
+    border-radius: 18px;
+    border: 1px solid #657aff;
+    background: linear-gradient(145deg, #172344, #090f25);
+    box-shadow: 0 0 15px rgba(101, 122, 255, 0.16);
+    transition: 0.3s ease;
+}
+
+.mission:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 0 25px rgba(101, 122, 255, 0.35);
+}
+
+.mission h3 {
+    color: #bdcaff;
+    margin-bottom: 14px;
+}
+
+.mission p {
+    color: #d1d9f2;
+    line-height: 1.7;
+}
+
+/* =====================================
+   SIMULADOR DE GRAVEDAD
+===================================== */
+
+.gravity {
+    padding: 60px 50px;
+    text-align: center;
+}
+
+.gravity h2 {
+    color: #bdc9ff;
+    font-size: 35px;
+    margin-bottom: 18px;
+    text-shadow: 0 0 15px #657aff;
+}
+
+.gravity > p {
+    color: #aaa4e8;
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.gravity-controls {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 18px;
+    max-width: 950px;
+    margin: 0 auto 25px;
+    padding: 24px;
+    border: 1px solid #526cff;
+    border-radius: 18px;
+    background: rgba(13, 22, 53, 0.88);
+    box-shadow: 0 0 22px rgba(81, 104, 255, 0.13);
+}
+
+.gravity-controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 180px;
+    color: #bdc9ff;
+    font-weight: bold;
+    text-align: left;
+}
+
+.gravity-controls select {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px;
+    color: white;
+    background: #111a3a;
+    border: 1px solid #657aff;
+    border-radius: 9px;
+    outline: none;
+}
+
+.gravity-controls input[type="range"] {
+    width: 100%;
+    accent-color: #8b9cff;
+    cursor: pointer;
+}
+
+.gravity-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.gravity-controls button {
+    min-height: 42px;
+    padding: 11px 20px;
+    color: white;
+    font-weight: bold;
+    border: 1px solid #657aff;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #344b9b, #202c65);
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.gravity-controls button:hover {
+    background: #526cff;
+    box-shadow: 0 0 18px rgba(101, 122, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.gravity-controls button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.gravity-scene {
+    --gravity-planet-size: 145px;
+    --gravity-planet-bottom: 25px;
+    position: relative;
+    width: 100%;
+    max-width: 950px;
+    height: 360px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid #526cff;
+    border-radius: 20px;
+    background: radial-gradient(ellipse at 50% 110%, rgba(55, 75, 160, 0.35), transparent 60%), linear-gradient(180deg, #050817, #101a3a);
+    box-shadow: inset 0 0 45px rgba(50, 80, 190, 0.16), 0 0 25px rgba(81, 104, 255, 0.15);
+}
+
+.gravity-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, #ffffff 50%, transparent 100%),
+        radial-gradient(2px 2px at 25% 65%, #aabaff 50%, transparent 100%),
+        radial-gradient(1px 1px at 42% 35%, #ffffff 50%, transparent 100%),
+        radial-gradient(2px 2px at 60% 15%, #ffffff 50%, transparent 100%),
+        radial-gradient(1px 1px at 75% 55%, #aabaff 50%, transparent 100%),
+        radial-gradient(2px 2px at 90% 30%, #ffffff 50%, transparent 100%),
+        radial-gradient(1px 1px at 85% 80%, #ffffff 50%, transparent 100%);
+    background-size: 100% 100%;
+    opacity: 0.8;
+}
+
+#gravity-world-visual {
+    position: absolute;
+    z-index: 1;
+    width: var(--gravity-planet-size);
+    height: var(--gravity-planet-size);
+    left: 50%;
+    bottom: var(--gravity-planet-bottom);
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #83baff, #3155a8 55%, #111b4a 80%);
+    box-shadow: 0 0 25px rgba(85, 140, 255, 0.5), inset -15px -12px 25px rgba(0, 0, 0, 0.55);
+    font-size: 0;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+#gravity-astronaut {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: calc(var(--gravity-planet-bottom) + var(--gravity-planet-size) + 8px);
+    transform: translateX(-50%);
+    font-size: 42px;
+    line-height: 1;
+    filter: drop-shadow(0 0 10px rgba(170, 210, 255, 0.6));
+    will-change: left, bottom, transform;
+    user-select: none;
+    pointer-events: none;
+}
+
+.gravity-ground {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 24px;
+    border-top: 2px solid rgba(130, 160, 255, 0.8);
+    background: linear-gradient(180deg, #273d78, #111a3a);
+    box-shadow: 0 -5px 20px rgba(90, 120, 255, 0.18);
+}
+
+#gravity-description {
+    max-width: 950px;
+    min-height: 58px;
+    margin: 18px auto 0;
+    padding: 16px 20px;
+    color: #d1d9f2;
+    line-height: 1.6;
+    border: 1px solid rgba(101, 122, 255, 0.45);
+    border-radius: 12px;
+    background: rgba(13, 22, 53, 0.75);
+}
+
+/* =====================================
+   INFORMACIÓN DE GRAVEDAD
+===================================== */
+
+.gravity-info {
+    display: block;
+    width: 100%;
+    margin: 25px 0;
+    padding: 50px;
+    text-align: center;
+    border: 1px solid rgba(116, 147, 255, 0.3);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #101832, #080b1c);
+    color: #eef2ff;
+    line-height: 1.75;
+}
+
+.gravity-info h2,
+.gravity-info h3 {
+    color: #a9c4ff;
+}
+
+.gravity-info-grid {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 22px;
+    margin-top: 25px;
+    align-items: stretch;
+}
+
+.gravity-info-card {
+    min-width: 0;
+    padding: 25px;
+    border: 1px solid #526cff;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #172344, #090f25);
+    box-shadow: 0 0 15px rgba(101, 122, 255, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gravity-info-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 22px rgba(101, 122, 255, 0.3);
+}
+
+.gravity-info-card h3 {
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+.gravity-info-card p {
+    color: #d1d9f2;
+    line-height: 1.7;
+}
 
 /* =====================================
    VENTANA SECRETA
@@ -361,9 +754,7 @@ nav a:hover {
     background: radial-gradient(circle, #20275c, #080b20 75%);
     border: 1px solid #657aff;
     border-radius: 25px;
-    box-shadow:
-        0 0 25px #657aff,
-        0 0 50px rgba(101, 122, 255, 0.35);
+    box-shadow: 0 0 25px #657aff, 0 0 50px rgba(101, 122, 255, 0.35);
     animation: aparecer-secreto 0.7s ease;
 }
 
@@ -413,7 +804,6 @@ nav a:hover {
         opacity: 0;
         transform: scale(0.7);
     }
-
     to {
         opacity: 1;
         transform: scale(1);
@@ -434,38 +824,106 @@ button {
 }
 
 /* =====================================
-   DISEÑO MÓVIL CONSERVADO
+   DISEÑO MÓVIL
 ===================================== */
 
 @media (max-width: 900px) {
-
     .planets,
-    .galaxies {
-        grid-template-columns: repeat(2, 1fr);
+    .galaxies,
+    .black-holes,
+    .exoplanets,
+    .nebulae,
+    .exploration {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gravity {
+        padding: 45px 25px;
+    }
+
+    .gravity-info {
+        padding: 35px 25px;
+    }
+
+    .gravity-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 550px) {
-
     .planets,
-    .galaxies {
+    .galaxies,
+    .black-holes,
+    .exoplanets,
+    .nebulae,
+    .exploration {
         grid-template-columns: 1fr;
         padding: 25px;
     }
 
     header h1 {
         font-size: 38px;
+        letter-spacing: 3px;
+    }
+
+    header p {
+        font-size: 16px;
     }
 
     nav {
         gap: 18px;
+    }
+
+    .gravity {
+        padding: 35px 15px;
+    }
+
+    .gravity-controls {
+        align-items: stretch;
+        padding: 18px;
+    }
+
+    .gravity-controls label {
+        min-width: 100%;
+    }
+
+    .gravity-buttons button {
+        flex: 1 1 100%;
+    }
+
+    .gravity-scene {
+        --gravity-planet-size: 115px;
+        --gravity-planet-bottom: 25px;
+        height: 300px;
+    }
+
+    #gravity-astronaut {
+        font-size: 36px;
+    }
+
+    .gravity-info {
+        padding: 25px 15px;
+    }
+
+    .gravity-info-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .gravity-info-card {
+        padding: 20px;
+    }
+
+    .black-hole,
+    .exoplanet,
+    .nebula {
+        padding: 23px;
     }
 }
 
 /* RESPETO A MOVIMIENTO REDUCIDO */
 
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
